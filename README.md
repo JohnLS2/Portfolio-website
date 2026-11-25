@@ -60,5 +60,5 @@ The output bundle will be generated in the `dist/` directory.
 
 **John Leonard Salas**
 - GitHub: [@JohnLS2](https://github.com/JohnLS2)
-- LinkedIn: [John Leonard Salas](https://www.linkedin.com/in/john-leonard-salas-4b74843a9/)
-- Email: [johnsalasgt@gmail.com](mailto:johnsalasgt@gmail.com)
+- LinkedIn: [John Leonard Salas](https://www.linkedin.com/in/johnls21/)
+- Email: [johnsalasgt2@gmail.com](mailto:johnsalasgt2@gmail.com)

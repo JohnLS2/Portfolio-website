@@ -1,39 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <title>John Leonard Salas | Developer & Designer</title>
-    <meta name="description" content="Portfolio of John Leonard Salas — Full-Stack Developer & UI/UX Designer from the Philippines. Building modern web experiences with React, Node.js and more." />
-    <meta name="keywords" content="John Leonard Salas, Full Stack Developer, React, UI/UX, Portfolio" />
+    <title>John Leonard Salas | UI/UX Designer & Developer</title>
+    <meta name="description" content="John Leonard Salas, a UI/UX designer and developer studying Computer Science at City College of Angeles, Pampanga. Designer and builder of Job ACcess, a three-app job-matching system for Angeles City." />
     <meta name="author" content="John Leonard Salas" />
+    <meta name="theme-color" content="#0D0916" />
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="John Leonard Salas | Developer & Designer" />
-    <meta property="og:description" content="Full-Stack Developer & UI/UX Designer crafting modern web experiences." />
+    <meta property="og:title" content="John Leonard Salas | UI/UX Designer & Developer" />
+    <meta property="og:description" content="Builder of Job ACcess, a job-matching system for Angeles City: mobile app, employer portal and admin dashboard." />
     <meta property="og:type" content="website" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts -->
+    <!-- Dark is the default. A saved choice from the toggle wins; applied before first paint so there is no flash. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light') document.documentElement.dataset.theme = 'light';
+        } catch (e) { /* storage blocked: stay on the dark default */ }
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 
-    <!-- Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "John Leonard Salas",
-      "jobTitle": "Full-Stack Developer & UI/UX Designer",
-      "url": "https://github.com/JohnLS2",
+      "jobTitle": "UI/UX Designer and Developer",
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "City College of Angeles" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Angeles City", "addressRegion": "Pampanga", "addressCountry": "PH" },
       "sameAs": [
         "https://github.com/JohnLS2",
-        "https://www.linkedin.com/in/john-leonard-salas-4b74843a9/"
+        "https://www.linkedin.com/in/johnls21/",
+        "https://www.instagram.com/ehh.john/",
+        "https://www.facebook.com/LeonardSalas21"
       ]
     }
     </script>
