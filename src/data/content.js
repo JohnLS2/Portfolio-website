@@ -12,10 +12,8 @@ export const profile = {
   status: 'Open to OJT from January 2027', // details (500 hours, on-site or remote) are in About, Journey and Contact
   location: 'Angeles City, Pampanga',
   timeZone: 'Asia/Manila',
-  // New photo (2026-11-27), graded purple. TEMPORARY: three grades while John picks one.
-  photo: `${base}photo-1.jpg`,
-  photoOptions: [[1, 'Soft mauve'], [2, 'Lavender duotone'], [3, 'Violet neon']].map(([n, name]) => ({ n, name, src: `${base}photo-${n}.jpg` })),
-  showPhoto: true, // trial: John deciding whether to keep it
+  photo: `${base}photo.jpg`, // John's own purple-lit portrait (2026-11-27)
+  showPhoto: true, // trial: John deciding whether to keep the photo at all
   // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
   resumeUrl: `${base}John-Salas-Resume.pdf`,
   email: 'johnsalasgt2@gmail.com',
