@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import NumberFlow from '@number-flow/react';
+import { Collapsible } from '@base-ui/react/collapsible';
 import { jobAccess } from '../data/content';
 import { AnimatedBeam } from './ui/animated-beam';
 import { MagicCard } from './ui/magic-card';
@@ -31,6 +32,25 @@ function Shot({ app }) {
     return <div className={`ja-shot ja-shot--type ja-shot--${app.imageShape}`} aria-hidden="true"><span>{app.name}</span></div>;
   }
   return <ZoomImage src={app.image} alt={app.imageAlt} title={`Job ACcess ${app.name.toLowerCase()}`} className={`ja-shot ja-shot--${app.imageShape}`} />;
+}
+
+// The first two points show; the rest and the tech stack open with "Show more".
+const SHOWN = 2;
+function AppDetails({ app }) {
+  return (
+    <Collapsible.Root className="ja-more">
+      <ul className="ja-app__points">{app.points.slice(0, SHOWN).map((p) => <li key={p}>{p}</li>)}</ul>
+      <Collapsible.Panel className="ja-more__panel">
+        {app.points.length > SHOWN && <ul className="ja-app__points">{app.points.slice(SHOWN).map((p) => <li key={p}>{p}</li>)}</ul>}
+        <ul className="chips" aria-label="Built with">{app.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+      </Collapsible.Panel>
+      <Collapsible.Trigger className="ja-more__toggle">
+        <span className="ja-more__closed">Show more</span>
+        <span className="ja-more__open">Show less</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </Collapsible.Trigger>
+    </Collapsible.Root>
+  );
 }
 
 // One animated beam from an app card down into the shared backend.
@@ -101,8 +121,7 @@ export default function JobAccess() {
                   <div className="ja-app__body">
                     <h3>{app.name}</h3>
                     <p className="ja-app__platform">{app.platform}</p>
-                    <ul className="ja-app__points">{app.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                    <ul className="chips" aria-label="Built with">{app.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+                    <AppDetails app={app} />
                   </div>
                 </MagicCard>
                 <span className="ja-anchor" ref={anchorFor(i)} aria-hidden="true" />
@@ -128,24 +147,6 @@ export default function JobAccess() {
             </>
           )}
         </div>
-
-        {jobAccess.flow && (
-          <div className="ja-flow">
-            <div className="ja-flow__head">
-              <h3>Designed first, then built</h3>
-              <p>A job seeker’s first few minutes, from my UI designs. Each screen leads to the next.</p>
-            </div>
-            <ol className="ja-flow__steps">
-              {jobAccess.flow.map((s) => (
-                <li key={s.title}>
-                  <ZoomImage src={s.image} alt={`Job ACcess app screen: ${s.title}. ${s.detail}`} title={`Job ACcess design: ${s.title}`} className="ja-flow__shot" />
-                  <strong>{s.title}</strong>
-                  <span>{s.detail}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
 
       </div>
     </section>

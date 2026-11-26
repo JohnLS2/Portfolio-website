@@ -130,6 +130,23 @@
 .ja-app__platform { font-size: 14px; font-weight: 600; color: var(--muted); }
 .ja-app__points { margin: 4px 0 6px; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; list-style: disc; }
 .ja-app__points li::marker { color: var(--accent); }
+/* "Show more" on each app card (Base UI Collapsible). */
+.ja-more { display: grid; }
+.ja-more > .ja-app__points { margin-bottom: 0; }
+.ja-more__panel { height: var(--collapsible-panel-height); overflow: hidden; transition: height 0.3s ease; }
+.ja-more__panel[data-starting-style], .ja-more__panel[data-ending-style] { height: 0; }
+.ja-more__panel > .ja-app__points { margin-top: 6px; }
+.ja-more__panel > .chips { margin: 12px 0 2px; }
+.ja-more__toggle {
+  justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 2px;
+  font: 700 14px var(--f-body); color: var(--accent); background: none; border: 0; cursor: pointer;
+}
+.ja-more__toggle svg { transition: transform 0.25s ease; }
+.ja-more__toggle[data-panel-open] svg { transform: rotate(180deg); }
+.ja-more__toggle .ja-more__open, .ja-more__toggle[data-panel-open] .ja-more__closed { display: none; }
+.ja-more__toggle[data-panel-open] .ja-more__open { display: inline; }
+.ja-more__toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ja-more__panel, .ja-more__toggle svg { transition: none; } }
 
 .ja-backend { position: relative; margin-top: 76px; }
 .ja-hub { position: absolute; left: 50%; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px var(--sky-glow); z-index: 1; }
@@ -232,24 +249,9 @@
 .about__cta { margin-top: 6px; }
 @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
-/* ---------- Job ACcess: live link and design flow ---------- */
+/* ---------- Job ACcess: live link ---------- */
 .ja-live { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 6px; }
 .ja-live span { font-size: 14px; color: var(--muted); }
-.ja-flow { margin-top: clamp(40px, 6vw, 64px); }
-.ja-flow__head { display: grid; gap: 6px; margin-bottom: 20px; }
-.ja-flow__head h3 { font: 600 1.25rem var(--f-display); }
-.ja-flow__head p { color: var(--muted); }
-.ja-flow__steps {
-  list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column;
-  grid-auto-columns: minmax(150px, 1fr); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; counter-reset: step;
-}
-.ja-flow__steps li { display: grid; gap: 4px; align-content: start; scroll-snap-align: start; counter-increment: step; }
-.ja-flow__shot { display: block; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); margin-bottom: 8px; }
-.ja-flow__shot img { display: block; width: 100%; aspect-ratio: 9 / 16.6; object-fit: cover; object-position: top; }
-.ja-flow__steps strong { font-size: 15px; }
-.ja-flow__steps strong::before { content: counter(step) '. '; color: var(--accent); }
-.ja-flow__steps span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-@media (max-width: 760px) { .ja-flow__steps { grid-auto-columns: 62%; } }
 
 /* ---------- Roadmap: a comet travels a constellation line down the left edge ---------- */
 .roadmap {

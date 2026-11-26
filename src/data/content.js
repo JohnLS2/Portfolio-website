@@ -49,15 +49,6 @@ export const jobAccess = {
     { value: 3, label: 'apps on one shared backend' },
     { value: 36, label: 'automated test suites in the web apps' },
   ],
-  // The job seeker's first run, from John's UI design document (Downloads/UI Design.pdf).
-  flow: [
-    { image: `${base}job-access-flow/step-1.jpg`, title: 'Welcome', detail: 'One clear way in: get started, or sign in.' },
-    { image: `${base}job-access-flow/step-2.jpg`, title: 'Starting point', detail: 'Senior high or college graduate sets the path.' },
-    { image: `${base}job-access-flow/step-3.jpg`, title: 'Degree', detail: 'The exact course, so the questions fit.' },
-    { image: `${base}job-access-flow/step-4.jpg`, title: 'Core skills', detail: 'Skills and how strong each one is.' },
-    { image: `${base}job-access-flow/step-5.jpg`, title: 'Results', detail: 'A score for every skill tested.' },
-    { image: `${base}job-access-flow/step-6.jpg`, title: 'Matched jobs', detail: 'Recommended, saved and remote jobs.' },
-  ],
   // The three apps share one Firebase backend.
   backend: {
     name: 'Shared backend',
