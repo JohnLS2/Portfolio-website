@@ -10,11 +10,14 @@ export default function About() {
     <section className="section" id="about" aria-labelledby="about-title">
       <div className={`wrap about${photo ? '' : ' about--no-photo'}`}>
         {photo && (
-          <figure className="about__photo">
-            <img src={profile.photo} alt="John Leonard Salas" width="843" height="1264" loading="lazy" decoding="async" />
-            {/* The same travelling border light as the galaxy card in the hero. */}
-            {!reduce && <BorderBeam size={110} duration={8} colorFrom="#FF8BD8" colorTo="#9B5CFF" borderWidth={2} />}
-          </figure>
+          <div className="about__aside">
+            <figure className="about__photo">
+              <img src={profile.photo} alt="John Leonard Salas" width="843" height="1264" loading="lazy" decoding="async" />
+              {/* The same travelling border light as the galaxy card in the hero. */}
+              {!reduce && <BorderBeam size={110} duration={8} colorFrom="#FF8BD8" colorTo="#9B5CFF" borderWidth={2} />}
+            </figure>
+            <p className="about__badge"><span className="about__badge-dot" aria-hidden="true" />Computer Science Student</p>
+          </div>
         )}
         <div className="about__body">
           <h2 id="about-title">About me</h2>
