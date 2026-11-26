@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 // - nebula clouds that slowly drift and breathe
 // - stars at different depths: near ones shift more with scroll and the pointer (parallax)
 // - constellation lines linking stars near the pointer
-// - a soft light that follows the pointer, shooting stars, and warp streaks on fast scrolls
+// - a soft light that follows the pointer, and shooting stars
 // Colours come from CSS tokens (--sky-star, --sky-line, --sky-glow), so it follows the theme.
 // Reduced motion: a still sky (nebula and stars), lines still answer the pointer.
 const LINK_RADIUS = 190;   // how far from the pointer stars start connecting
@@ -47,7 +47,6 @@ export default function ConstellationSky() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let w = 0, h = 0, dpr = 1, stars = [], colors = {}, raf = 0, last = 0, dark = true;
     let clouds = [], cursorSprite = null, shooters = [], nextShot = 3000;
-    let lastScroll = window.scrollY, scrollVel = 0;
     const pointer = { x: -9999, y: -9999, strength: 0, target: 0, lastMove: 0, nx: 0, ny: 0, sx: 0, sy: 0, gx: -9999, gy: -9999 };
 
     const readColors = () => {
@@ -147,13 +146,11 @@ export default function ConstellationSky() {
       pointer.gx += (pointer.x - pointer.gx) * 0.12;
       pointer.gy += (pointer.y - pointer.gy) * 0.12;
       const sy = window.scrollY;
-      scrollVel += ((sy - lastScroll) - scrollVel) * 0.3; lastScroll = sy;
-      const warp = reduce ? 0 : Math.max(-60, Math.min(60, scrollVel * 0.9));
 
       drawNebula(t);
 
       const near = [];
-      ctx.fillStyle = colors.star; ctx.strokeStyle = colors.star; ctx.lineCap = 'round';
+      ctx.fillStyle = colors.star; ctx.lineCap = 'round';
       for (const s of stars) {
         if (!reduce) {
           s.x += s.vx; s.y += s.vy;
@@ -166,14 +163,7 @@ export default function ConstellationSky() {
         if (y < -5) y += h + 10; else if (y > h + 5) y -= h + 10;
         const twinkle = reduce ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.ts + s.tw);
         ctx.globalAlpha = twinkle * (0.45 + 0.5 * s.z);
-        const streak = warp * s.z;
-        if (Math.abs(streak) > 2) {
-          // Fast scroll: stars stretch into short streaks, like jumping to warp.
-          ctx.lineWidth = s.r * 1.6;
-          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + streak); ctx.stroke();
-        } else {
-          ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
-        }
+        ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
         if (pointer.strength > 0.02) {
           const d = Math.hypot(x - pointer.x, y - pointer.y);
           if (d < LINK_RADIUS) near.push({ x, y, r: s.r, k: 1 - d / LINK_RADIUS });
