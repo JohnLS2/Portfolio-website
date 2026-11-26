@@ -473,9 +473,9 @@ html.universe-open { overflow: hidden; }
 @media (hover: none) { .peeker { display: none; } }
 
 /* Peeker using a supplied image: clipped at the card's edge so it hides fully until hover. */
-.peeker--image { width: 200px; right: 20px; }
+.peeker--image { width: 170px; right: 24px; }
 /* The glow goes on the clipping box, so it's drawn around the visible character instead of being cut off. */
-.peeker__clip { position: absolute; left: 0; bottom: -10px; width: 200px; height: 190px; overflow: hidden; z-index: 2; filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.75)); }
+.peeker__clip { position: absolute; left: 0; bottom: -8px; width: 170px; height: 162px; overflow: hidden; z-index: 2; filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.75)); }
 .peeker__clip img {
   position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform: translateY(105%); opacity: 0;
   transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s ease;
