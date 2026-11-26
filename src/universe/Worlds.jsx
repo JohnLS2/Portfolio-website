@@ -1,7 +1,6 @@
 /* oxlint-disable react/immutability -- React Three Fiber moves scene objects every frame by design. */
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Billboard } from '@react-three/drei';
 import * as THREE from 'three';
 import { WORLDS } from './worlds-data';
 
@@ -143,103 +142,40 @@ function FunPlanet() {
   );
 }
 
-// ---------- Emphasis helpers (TEMPORARY options while John picks: see fx in Universe.jsx) ----------
-// fx.close pulls the orbits in; fx.big grows the planets. They combine.
-export const ORBIT_K = (fx) => (fx.close ? 0.82 : 1);
-export const SIZE_K = (fx) => (fx.big ? 1.6 : 1);
-
-function OrbitPath({ world, fx }) {
-  const R = world.orbit * ORBIT_K(fx);
+// ---------- Orbit circles ----------
+function OrbitPath({ world }) {
   return (
     <group rotation={[-Math.atan(world.tilt), 0, 0]}>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[R - 0.025, R + 0.025, 256]} />
+        <ringGeometry args={[world.orbit - 0.025, world.orbit + 0.025, 256]} />
         <meshBasicMaterial color="#B79BFF" transparent opacity={0.11} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
     </group>
   );
 }
 
-function haloTexture(hex) {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-  const col3 = new THREE.Color(hex); const rgb = `${(col3.r * 255) | 0},${(col3.g * 255) | 0},${(col3.b * 255) | 0}`;
-  g.addColorStop(0, `rgba(${rgb},0.9)`); g.addColorStop(0.4, `rgba(${rgb},0.3)`); g.addColorStop(1, `rgba(${rgb},0)`);
-  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-}
-
-// A soft halo plus a ring that pulses outward, like a signal.
-function Beacon({ color, radius, phase = 0 }) {
-  const halo = useMemo(() => haloTexture(color), [color]);
-  const ring = useRef(), ringMat = useRef(), t = useRef(phase);
-  useFrame((_, dt) => {
-    t.current = (t.current + Math.min(dt, 0.1) / 2.4) % 1;
-    ring.current.scale.setScalar(0.85 + t.current * 0.75);
-    ringMat.current.opacity = 0.7 * (1 - t.current);
-  });
-  return (
-    <Billboard>
-      <sprite scale={[radius * 4.2, radius * 4.2, 1]}>
-        <spriteMaterial map={halo} transparent depthWrite={false} blending={THREE.AdditiveBlending} opacity={0.55} />
-      </sprite>
-      <mesh ref={ring}>
-        <ringGeometry args={[radius * 1.05, radius * 1.11, 96]} />
-        <meshBasicMaterial ref={ringMat} color={color} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
-      </mesh>
-    </Billboard>
-  );
-}
-
-// A short fading trail of sparks along the orbit, behind the world.
-const TRAIL = 40;
-function Trail({ world, fx, ang, color }) {
-  const geo = useMemo(() => {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(TRAIL * 3), 3));
-    const c = new Float32Array(TRAIL * 3); const base = new THREE.Color(color);
-    for (let i = 0; i < TRAIL; i++) { const f = (1 - i / TRAIL) ** 1.6; c.set([base.r * f, base.g * f, base.b * f], i * 3); }
-    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-    return g;
-  }, [color]);
-  useFrame(() => {
-    const R = world.orbit * ORBIT_K(fx), a = geo.attributes.position;
-    for (let i = 0; i < TRAIL; i++) {
-      const t = ang.current + i * 0.022; // orbits run toward smaller angles, so behind is larger
-      a.setXYZ(i, Math.cos(t) * R, Math.sin(t) * R * world.tilt, Math.sin(t) * R);
-    }
-    a.needsUpdate = true;
-  });
-  return (
-    <points geometry={geo} frustumCulled={false}>
-      <pointsMaterial size={0.32} sizeAttenuation vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} />
-    </points>
-  );
-}
-
 // ---------- Orbiting ----------
 const tmp = new THREE.Vector3();
-const GLOW = { pro: '#8C9BFF', fun: '#FF8FB0' };
 
-// Moves one world along its orbit, shares its position, and keeps its (plain DOM) label pinned above it.
-function OrbitingWorld({ world, fx, hovered, labelEls, worldPos, onHover, onSelect, children }) {
+// Moves one world along its orbit, shares its position (for the camera intro and hover focus),
+// and keeps its name tag (plain DOM) pinned above it.
+function OrbitingWorld({ world, hovered, labelEls, worldPos, onHover, onSelect, children }) {
   const pos = useRef(), grow = useRef();
   const ang = useRef(world.phase), speed = useRef(world.speed);
   const camera = useThree((s) => s.camera), size = useThree((s) => s.size);
-  const sk = SIZE_K(fx);
   useFrame((_, dt) => {
     const d = Math.min(dt, 0.1);
     speed.current += ((hovered ? world.speed * 0.12 : world.speed) - speed.current) * Math.min(1, d * 3); // slow down under the cursor
     ang.current -= speed.current * d;
-    const R = world.orbit * ORBIT_K(fx);
+    const R = world.orbit;
     pos.current.position.set(Math.cos(ang.current) * R, Math.sin(ang.current) * R * world.tilt, Math.sin(ang.current) * R);
     worldPos.current[world.key].copy(pos.current.position);
-    const target = sk * (hovered ? (fx.focus ? 1.32 : 1.18) : 1);
+    const target = hovered ? 1.32 : 1;
     grow.current.scale.setScalar(grow.current.scale.x + (target - grow.current.scale.x) * Math.min(1, d * 6));
     const el = labelEls.current[world.key];
     if (el) {
-      tmp.copy(pos.current.position); tmp.y += world.labelY * sk; tmp.project(camera);
-      // Keep the label on screen even when its world is near the edge.
+      tmp.copy(pos.current.position); tmp.y += world.labelY; tmp.project(camera);
+      // Keep the tag on screen even when its world is near the edge.
       const half = (el.firstElementChild?.offsetWidth || 0) / 2 + 10;
       const x = Math.min(size.width - half, Math.max(half, (tmp.x * 0.5 + 0.5) * size.width));
       el.style.transform = `translate(${x}px, ${(-tmp.y * 0.5 + 0.5) * size.height}px)`;
@@ -247,34 +183,29 @@ function OrbitingWorld({ world, fx, hovered, labelEls, worldPos, onHover, onSele
     }
   });
   return (
-    <>
-      {fx.trails && <Trail world={world} fx={fx} ang={ang} color={GLOW[world.key]} />}
-      <group ref={pos}>
-        <group ref={grow}>{children}</group>
-        {fx.beacon && <Beacon color={GLOW[world.key]} radius={1.2 * sk} phase={world.key === 'fun' ? 0.5 : 0} />}
-        <mesh
-          scale={sk}
-          onPointerOver={(e) => { e.stopPropagation(); onHover(world.key); }}
-          onPointerOut={() => onHover(null)}
-          onClick={(e) => { e.stopPropagation(); onSelect(world.key); }}
-        >
-          <sphereGeometry args={[world.hit, 16, 16]} />
-          <meshBasicMaterial colorWrite={false} depthWrite={false} />
-        </mesh>
-      </group>
-    </>
+    <group ref={pos}>
+      <group ref={grow}>{children}</group>
+      <mesh
+        onPointerOver={(e) => { e.stopPropagation(); onHover(world.key); }}
+        onPointerOut={() => onHover(null)}
+        onClick={(e) => { e.stopPropagation(); onSelect(world.key); }}
+      >
+        <sphereGeometry args={[world.hit, 16, 16]} />
+        <meshBasicMaterial colorWrite={false} depthWrite={false} />
+      </mesh>
+    </group>
   );
 }
 
-export default function Worlds({ hovered, onHover, onSelect, labelEls, worldPos, fx }) {
+export default function Worlds({ hovered, onHover, onSelect, labelEls, worldPos }) {
   useEffect(() => {
     document.body.style.cursor = hovered ? 'pointer' : '';
     return () => { document.body.style.cursor = ''; };
   }, [hovered]);
-  const common = { fx, labelEls, worldPos, onHover, onSelect };
+  const common = { labelEls, worldPos, onHover, onSelect };
   return (
     <>
-      {WORLDS.map((w) => <OrbitPath key={w.key + fx.close} world={w} fx={fx} />)}
+      {WORLDS.map((w) => <OrbitPath key={w.key} world={w} />)}
       <OrbitingWorld world={WORLDS[0]} hovered={hovered === 'pro'} {...common}>
         <ProPlanet />
       </OrbitingWorld>

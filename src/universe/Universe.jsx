@@ -14,25 +14,12 @@ import { WORLDS } from './worlds-data';
 
 const ARRIVE = 2.3, LEAVE = 1.35;            // seconds
 
-// TEMPORARY while John picks how to emphasise the worlds: each option can be switched on and off live.
-const FX_OPTIONS = [
-  ['big', 'Bigger worlds'],
-  ['close', 'Closer worlds'],
-  ['low', 'Lower camera'],
-  ['tags', 'Name tags'],
-  ['beacon', 'Glow beacons'],
-  ['trails', 'Orbit trails'],
-  ['focus', 'Hover focus'],
-  ['intro', 'Arrival intro'],
-];
-const FX_DEFAULT = { big: true, close: true, low: false, tags: true, beacon: true, trails: false, focus: true, intro: false };
-
 // Resting camera. On narrow (phone) screens it sits higher and further back, so the whole
-// galaxy and both worlds fit instead of just the black hole. `low` drops it toward the disk.
-function homeFor(aspect, low) {
-  if (aspect >= 0.8) return low ? { d: 21, el: 0.22 } : { d: 24, el: 0.55 };
-  const fit = 15.5 / (Math.tan((50 / 2) * (Math.PI / 180)) * aspect); // the creative world's orbit (14) plus its size
-  return { d: Math.min(80, Math.max(25, fit)), el: low ? 0.6 : 0.95 };
+// galaxy and both worlds fit instead of just the black hole.
+function homeFor(aspect) {
+  if (aspect >= 0.8) return { d: 24, el: 0.55 };
+  const fit = 13 / (Math.tan((50 / 2) * (Math.PI / 180)) * aspect); // the creative world's orbit (11.5) plus its size
+  return { d: Math.min(80, Math.max(25, fit)), el: 0.95 };
 }
 const easeOut = (t) => 1 - (1 - t) ** 3;
 const easeIn = (t) => t * t * t;
@@ -48,7 +35,7 @@ function place(camera, d, el, az) {
   camera.lookAt(0, 0, 0);
 }
 
-function Director({ stage, reduce, low, flashRef, veilRef, onArrived, onLeft }) {
+function Director({ stage, reduce, flashRef, veilRef, onArrived, onLeft }) {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const t = useRef(0), from = useRef(null), done = useRef(false);
@@ -65,7 +52,7 @@ function Director({ stage, reduce, low, flashRef, veilRef, onArrived, onLeft }) 
     if (done.current) return;
     const k = (t.current = reduce ? 1 : Math.min(1, t.current + Math.min(dt, 1 / 30) / (stage === 'arrive' ? ARRIVE : LEAVE)));
     if (stage === 'arrive') {
-      const e = easeOut(k), home = homeFor(size.width / size.height, low);
+      const e = easeOut(k), home = homeFor(size.width / size.height);
       place(camera, lerp(1.75, home.d, e), lerp(0.04, home.el, e), 0.9 + (1 - e) * Math.PI * 1.7);
       camera.fov = lerp(100, 50, e); camera.updateProjectionMatrix();
       if (flashRef.current) flashRef.current.style.opacity = String(Math.max(0, 1 - k * 2.4));
@@ -81,9 +68,8 @@ function Director({ stage, reduce, low, flashRef, veilRef, onArrived, onLeft }) 
   return null;
 }
 
-// A scripted camera move (the arrival intro, or settling to a new resting spot).
-// `tour`: visit each world, then come home. Otherwise: glide straight home.
-function CameraTween({ tour, low, worldPos, reduce, onDone }) {
+// The arrival intro: right after landing, the camera visits each world, then settles on the overview.
+function IntroTour({ worldPos, reduce, onDone }) {
   const camera = useThree((s) => s.camera), size = useThree((s) => s.size);
   const t = useRef(0), start = useRef(null);
   useFrame((_, dt) => {
@@ -92,20 +78,19 @@ function CameraTween({ tour, low, worldPos, reduce, onDone }) {
       start.current = { pos: camera.position.clone(), look: camera.position.clone().add(fwd.multiplyScalar(camera.position.length())) };
     }
     const az = Math.atan2(start.current.pos.x, start.current.pos.z);
-    const h = homeFor(size.width / size.height, low);
+    const h = homeFor(size.width / size.height);
     const home = { pos: spot(h.d, h.el, az), look: new V() };
     const near = (key) => {
       const w = worldPos.current[key].clone();
       return { pos: w.clone().add(w.clone().setY(0).normalize().multiplyScalar(6.5)).add(new V(0, 2.6, 0)), look: w };
     };
     // Keyframes: [seconds to get there, seconds to hold, where]
-    const keys = tour
-      ? [[1.7, 0.9, () => near('pro')], [1.7, 0.9, () => near('fun')], [1.6, 0, () => home]]
-      : [[1.1, 0, () => home]];
+    const keys = [[1.7, 0.9, () => near('pro')], [1.7, 0.9, () => near('fun')], [1.6, 0, () => home]];
     const total = keys.reduce((s, [a, b]) => s + a + b, 0);
     t.current = reduce ? total : Math.min(total, t.current + Math.min(dt, 1 / 30));
     let acc = 0, from = start.current;
-    for (const [go, hold, where] of keys) {
+    // The last move ends exactly at `total`, so finish there (a <= check alone would never let go).
+    for (const [go, hold, where] of t.current >= total ? [] : keys) {
       const to = where();
       if (t.current <= acc + go) {
         const e = easeInOut((t.current - acc) / go);
@@ -159,8 +144,7 @@ function Typed({ text }) {
 export default function Universe({ stage, onExitRequest, onLeft }) {
   const [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const [fx, setFx] = useState(FX_DEFAULT);
-  const [tween, setTween] = useState(null); // null | { tour: boolean, id: number }
+  const [touring, setTouring] = useState(false);
   const flashRef = useRef(null), veilRef = useRef(null), backRef = useRef(null), dimRef = useRef(null);
   const labelEls = useRef({}); // world labels, positioned every frame by the scene
   const worldPos = useRef({ pro: new V(), fun: new V() });
@@ -170,28 +154,15 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
     touch: window.matchMedia('(hover: none)').matches,
   }));
 
-  const toggle = (key) => {
-    setFx((f) => {
-      const next = { ...f, [key]: !f[key] };
-      if (key === 'low' && ready) setTween({ tour: false, id: Date.now() });
-      if (key === 'intro' && next.intro && ready) setTween({ tour: true, id: Date.now() });
-      return next;
-    });
-  };
-
   useEffect(() => { if (ready) backRef.current?.focus(); }, [ready]);
   useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape' && stage === 'arrive') onExitRequest();
-      const n = Number(e.key);
-      if (n >= 1 && n <= FX_OPTIONS.length) toggle(FX_OPTIONS[n - 1][0]);
-    };
+    const onKey = (e) => { if (e.key === 'Escape' && stage === 'arrive') onExitRequest(); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [stage, onExitRequest]);
 
   const select = () => toast('Landing on the worlds is the next build step. Everything is on the simple page for now.', { id: 'world' });
-  const arrived = () => { setReady(true); if (fx.intro) setTween({ tour: true, id: Date.now() }); };
+  const arrived = () => { setReady(true); setTouring(true); };
 
   return (
     <div className="universe" role="dialog" aria-modal="true" aria-label="John's universe">
@@ -207,12 +178,10 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
         <directionalLight position={[10, 8, 12]} intensity={1.1} color="#FFF1E6" />
         <Stars radius={140} depth={60} count={small ? 2500 : 5000} factor={4} saturation={0.4} fade speed={0.4} />
         <Galaxy small={small} />
-        <Worlds hovered={hovered} onHover={setHovered} onSelect={select} labelEls={labelEls} worldPos={worldPos} fx={fx} />
-        <Director stage={stage} reduce={reduce} low={fx.low} flashRef={flashRef} veilRef={veilRef} onArrived={arrived} onLeft={onLeft} />
-        {tween && stage === 'arrive' && (
-          <CameraTween key={tween.id} tour={tween.tour} low={fx.low} worldPos={worldPos} reduce={reduce} onDone={() => setTween(null)} />
-        )}
-        {ready && !tween && stage === 'arrive' && (
+        <Worlds hovered={hovered} onHover={setHovered} onSelect={select} labelEls={labelEls} worldPos={worldPos} />
+        <Director stage={stage} reduce={reduce} flashRef={flashRef} veilRef={veilRef} onArrived={arrived} onLeft={onLeft} />
+        {touring && stage === 'arrive' && <IntroTour worldPos={worldPos} reduce={reduce} onDone={() => setTouring(false)} />}
+        {ready && !touring && stage === 'arrive' && (
           <OrbitControls
             makeDefault
             enablePan={false} enableDamping dampingFactor={0.06}
@@ -220,17 +189,16 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
             autoRotate={!reduce && !hovered} autoRotateSpeed={0.25}
           />
         )}
-        <FocusRig hovered={hovered} enabled={fx.focus && !tween} worldPos={worldPos} dimRef={dimRef} />
+        <FocusRig hovered={hovered} enabled={!touring} worldPos={worldPos} dimRef={dimRef} />
       </Canvas>
 
       <div ref={dimRef} className="universe__dim" aria-hidden="true" />
       <div className="universe__labels" aria-hidden="true">
         {WORLDS.map((w) => {
-          const show = hovered === w.key || touch || fx.tags;
           return (
-            <div key={w.key} className="world-pin" data-tag={fx.tags || undefined} ref={(el) => { labelEls.current[w.key] = el; }}>
-              <div className={`world-label world-label--${w.key}`} data-show={show || undefined}>
-                {w.key === 'fun' ? (show ? <Typed key="on" text={w.label} /> : null) : w.label}
+            <div key={w.key} className="world-pin" data-tag ref={(el) => { labelEls.current[w.key] = el; }}>
+              <div className={`world-label world-label--${w.key}`} data-show>
+                {w.key === 'fun' ? <Typed text={w.label} /> : w.label}
               </div>
             </div>
           );
@@ -242,14 +210,6 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
       <div className="universe__ui" data-ready={ready || undefined}>
         <header className="universe__bar">
           <p className="universe__title">John’s universe</p>
-          <div className="fx-pick" role="group" aria-label="World emphasis options (temporary)">
-            {FX_OPTIONS.map(([key, name], i) => (
-              <button key={key} type="button" aria-pressed={fx[key]} data-on={fx[key] || undefined} onClick={() => toggle(key)}>
-                <b>{i + 1}</b> {name}
-              </button>
-            ))}
-            {fx.intro && <button type="button" className="fx-pick__replay" onClick={() => setTween({ tour: true, id: Date.now() })}>Replay intro</button>}
-          </div>
           <button ref={backRef} type="button" className="universe__back" onClick={onExitRequest} disabled={stage === 'leave'}>
             Back to simple view <kbd>Esc</kbd>
           </button>
