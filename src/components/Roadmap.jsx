@@ -5,7 +5,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, us
 const STOPS = [
   ['top', 'Intro'],
   ['about', 'About'],
-  ['work', 'Job ACcess'],
+  ['work', 'Work'],
   ['more-work', 'More work'],
   ['stack', 'Stack'],
   ['journey', 'Journey'],

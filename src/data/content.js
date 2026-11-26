@@ -36,7 +36,7 @@ export const about = [
 export const jobAccess = {
   name: 'Job ACcess',
   tagline: 'Connecting Angeles City to the future',
-  stage: 'Capstone project, final defense on December 11, 2026',
+  stage: 'Capstone project',
   // Live employer portal; the job seeker app is downloaded from there too (confirmed 2026-11-26).
   live: 'https://jobaccess.app',
   summary:
