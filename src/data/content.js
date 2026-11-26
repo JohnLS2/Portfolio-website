@@ -25,10 +25,10 @@ export const profile = {
   ],
 };
 
-// Kept short on purpose (2026-11-27): work history lives in Journey. DRAFT, John to correct.
+// John's own words (2026-11-27).
 export const about = [
-  'I’m a Computer Science student at City College of Angeles who designs interfaces first, then builds them for real. I sketch screens in Figma and Stitch, build them with React, Flutter and Firebase, and use AI to get from idea to working product faster.',
-  'I’m looking for an OJT team that ships real products, where I can grow as a UI/UX designer who builds what I design.',
+  'I’m a Computer Science student at City College of Angeles with a background in both software engineering and digital visual design. Whether I’m wireframing in Figma, developing mobile apps in Flutter, or utilizing generative AI tools, I focus on visual clarity and seamless user experiences.',
+  'I’m eager to join an opportunity to build live products, where I can help design, prototype, and ship clean interfaces from scratch.',
 ];
 
 export const jobAccess = {
