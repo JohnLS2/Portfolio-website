@@ -20,16 +20,18 @@ export default function Peeker() {
         {/* head */}
         <ellipse cx="60" cy="68" rx="44" ry="38" fill="url(#peeker-fill)" />
         <ellipse cx="44" cy="46" rx="12" ry="6" fill="#FFFFFF" opacity="0.18" />
-        {/* eyes, glancing down at the card */}
+        {/* sly, glowing eyes with sharp brows */}
         <g className="peeker__eyes">
-          <ellipse cx="45" cy="64" rx="9" ry="11" fill="#F4EFFF" />
-          <ellipse cx="75" cy="64" rx="9" ry="11" fill="#F4EFFF" />
-          <circle cx="43" cy="68" r="5" fill="#1A0B38" />
-          <circle cx="73" cy="68" r="5" fill="#1A0B38" />
-          <circle cx="45" cy="66" r="1.6" fill="#FFFFFF" />
-          <circle cx="75" cy="66" r="1.6" fill="#FFFFFF" />
+          <path d="M29 60 Q41 57 54 67 Q44 77 33 71 Z" fill="#FF3D6E" />
+          <path d="M91 60 Q79 57 66 67 Q76 77 87 71 Z" fill="#FF3D6E" />
+          <path d="M31 61.5 Q41 59.5 50 66" fill="none" stroke="#FFC2D3" strokeWidth="1.4" opacity="0.8" />
+          <path d="M89 61.5 Q79 59.5 70 66" fill="none" stroke="#FFC2D3" strokeWidth="1.4" opacity="0.8" />
+          <ellipse cx="45" cy="67" rx="2.2" ry="4" fill="#1A0B38" />
+          <ellipse cx="75" cy="67" rx="2.2" ry="4" fill="#1A0B38" />
+          <path d="M27 54 L54 61" stroke="#1A0B38" strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M93 54 L66 61" stroke="#1A0B38" strokeWidth="4.5" strokeLinecap="round" />
         </g>
-        {/* sunglasses: drop onto the face a moment after it peeks up */}
+        {/* sunglasses: drop in and rest pushed up on the forehead */}
         <g className="peeker__shades">
           <path d="M28 58 H92" stroke="#0B0614" strokeWidth="3.5" strokeLinecap="round" />
           <path d="M30 57 H56 Q57 76 43 76 Q30 76 30 62 Z" fill="#0B0614" />
