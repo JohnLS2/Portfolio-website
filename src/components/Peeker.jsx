@@ -29,10 +29,19 @@ export default function Peeker() {
           <circle cx="45" cy="66" r="1.6" fill="#FFFFFF" />
           <circle cx="75" cy="66" r="1.6" fill="#FFFFFF" />
         </g>
-        {/* rosy cheeks and a small grin */}
+        {/* sunglasses: drop onto the face a moment after it peeks up */}
+        <g className="peeker__shades">
+          <path d="M28 58 H92" stroke="#0B0614" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M30 57 H56 Q57 76 43 76 Q30 76 30 62 Z" fill="#0B0614" />
+          <path d="M64 57 H90 V62 Q90 76 77 76 Q63 76 64 57 Z" fill="#0B0614" />
+          <path d="M35 61 L41 61 L36 69 Z" fill="#FFFFFF" opacity="0.5" />
+          <path d="M69 61 L75 61 L70 69 Z" fill="#FFFFFF" opacity="0.5" />
+        </g>
+        {/* rosy cheeks and a cocky smirk */}
         <ellipse cx="33" cy="82" rx="6" ry="3.5" fill="#FF8BD8" opacity="0.55" />
         <ellipse cx="87" cy="82" rx="6" ry="3.5" fill="#FF8BD8" opacity="0.55" />
-        <path d="M52 84 Q60 92 68 84" fill="none" stroke="#1A0B38" strokeWidth="3" strokeLinecap="round" />
+        <path d="M50 85 Q62 93 72 81" fill="none" stroke="#1A0B38" strokeWidth="3" strokeLinecap="round" />
+        <path d="M63 88.6 L65 93 L67.4 87.4 Z" fill="#F4EFFF" />
       </svg>
       {/* little hands gripping the card's edge, drawn in front of it */}
       <svg className="peeker__hands" viewBox="0 0 120 20">
