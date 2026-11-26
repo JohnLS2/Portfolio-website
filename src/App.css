@@ -31,7 +31,7 @@
 .nav__name { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--f-display); text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
 /* JLS mark: the purple accent with night-ink letters, the same in both themes. */
 .nav__logo { flex: none; width: 30px; height: 30px; border-radius: 4px; }
-.nav__logo rect { fill: #B996FF; }
+.nav__logo rect { fill: #6A3FD1; }
 .nav__logo path { fill: #0D0916; }
 .nav nav { margin-left: auto; }
 .nav__links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
