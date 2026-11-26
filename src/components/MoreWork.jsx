@@ -17,10 +17,19 @@ export function MoreWork() {
                 <p>{w.summary}</p>
                 <ul className="chips" aria-label="Built with">{w.stack.map((s) => <li key={s}>{s}</li>)}</ul>
               </div>
-              <div className="row__links">
-                {w.live && <a href={w.live} target="_blank" rel="noopener">Visit site<span className="visually-hidden"> for {w.name}</span></a>}
-                {w.code && <a href={w.code} target="_blank" rel="noopener">View code<span className="visually-hidden"> for {w.name}</span></a>}
-              </div>
+              {/* One arrow button: the live site when there is one, otherwise the code. */}
+              {(w.live || w.code) && (
+                <a
+                  className="row__go"
+                  href={w.live || w.code}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${w.live ? 'Visit the site' : 'View the code'} for ${w.name}`}
+                  title={w.live ? 'Visit site' : 'View code'}
+                >
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              )}
             </li>
           ))}
         </ul>

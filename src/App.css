@@ -192,12 +192,18 @@
 .row__body h3 { font: 600 1.1rem var(--f-display); letter-spacing: -0.01em; }
 .row__kind { font: 600 14px var(--f-body); color: var(--muted); margin-left: 6px; }
 .row__body p { max-width: 38rem; }
-.row__links { display: grid; gap: 8px; justify-items: end; font-weight: 700; font-size: 15px; white-space: nowrap; }
-.row__links a { color: var(--accent); text-underline-offset: 3px; }
+.row__go {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--accent); text-decoration: none;
+  background: color-mix(in srgb, var(--card) 85%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.row__go svg { transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.row__go:hover, .row__go:focus-visible { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px color-mix(in srgb, var(--sky-glow) 50%, transparent); }
+.row__go:hover svg, .row__go:focus-visible svg { transform: translate(2px, -2px); }
 
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr; gap: 14px; }
-  .row__links { display: flex; gap: 24px; }
+  .row__go { justify-self: start; }
 }
 
 /* ---------- Stack constellations ---------- */
