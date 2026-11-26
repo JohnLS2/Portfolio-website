@@ -257,7 +257,7 @@
 /* The portrait is low-key: on hover (or a tap on phones) it lights up, zooms in a little and the frame glows. */
 .about__photo { transition: box-shadow 0.5s ease; }
 .about__photo:hover, .about__photo:active { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 35%, transparent), 0 0 42px color-mix(in srgb, var(--sky-glow) 55%, transparent), var(--shadow); }
-.about__photo:hover img, .about__photo:active img { filter: brightness(1.32) contrast(1.04) saturate(1.12); transform: scale(1.05); }
+.about__photo:hover img, .about__photo:active img { filter: brightness(1.16) contrast(1.04) saturate(1.1); transform: scale(1.05); }
 @media (prefers-reduced-motion: reduce) { .about__photo img { transition: filter 0.2s ease; } .about__photo:hover img, .about__photo:active img { transform: none; } }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; }
