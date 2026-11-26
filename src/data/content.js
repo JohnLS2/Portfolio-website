@@ -13,6 +13,7 @@ export const profile = {
   location: 'Angeles City, Pampanga',
   timeZone: 'Asia/Manila',
   photo: `${base}profile.jpg`,
+  showPhoto: true, // trial: John deciding whether to keep it
   // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
   resumeUrl: `${base}John-Salas-Resume.pdf`,
   email: 'johnsalasgt2@gmail.com',
