@@ -13,6 +13,9 @@ export const profile = {
   location: 'Angeles City, Pampanga',
   timeZone: 'Asia/Manila',
   photo: `${base}photo.jpg`, // John's own purple-lit portrait (2026-11-27)
+  // Optional: an image of your choice for the peeker on the galaxy card (e.g. `${base}peeker.png`).
+  // Use a PNG with a transparent background, cropped at the hands. null shows the built-in ghost.
+  peekerImage: null,
   showPhoto: true, // trial: John deciding whether to keep the photo at all
   // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
   resumeUrl: `${base}John-Salas-Resume.pdf`,
