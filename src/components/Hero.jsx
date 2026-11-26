@@ -32,7 +32,7 @@ export default function Hero({ onUniverse, onPreload }) {
             </ShimmerButton>
             {profile.resumeUrl && <a className="btn" href={profile.resumeUrl} target="_blank" rel="noopener">View résumé</a>}
           </div>
-          <SocialLinks className="hero__socials" iconOnly />
+          <SocialLinks className="hero__socials" />
         </BlurFade>
       </div>
 

@@ -77,8 +77,7 @@
 .socials svg { flex: none; fill: currentColor; transition: fill 0.2s ease, transform 0.2s ease; }
 .socials a:hover, .socials a:focus-visible { color: var(--ink); border-color: var(--line); background: var(--card); }
 .socials a:hover svg, .socials a:focus-visible svg { fill: var(--brand, currentColor); transform: scale(1.08); }
-.hero__socials { margin-left: -10px; gap: 4px; }
-.hero__socials a { width: 42px; height: 42px; padding: 0; justify-content: center; }
+.hero__socials { margin-left: -10px; }
 
 .hero__portal {
   display: grid; gap: 12px; padding: clamp(16px, 2.5vw, 26px); width: 100%;
