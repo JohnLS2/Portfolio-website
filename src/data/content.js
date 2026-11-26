@@ -25,12 +25,10 @@ export const profile = {
   ],
 };
 
-// DRAFT written from what John has said about himself (2026-11-26). John to correct anything that isn't him.
+// Kept short on purpose (2026-11-27): work history lives in Journey. DRAFT, John to correct.
 export const about = [
-  'I’m a Computer Science student at City College of Angeles, graduating in June 2027. I’ve been coding since 2021, but the part that pulls me in comes before the code: working out how something should look, feel and flow.',
-  'I design screens in Figma and Stitch, then build them for real with React, Flutter and Firebase. AI tools let me take an idea from my head to a working app far faster than I could alone. Job ACcess, three apps I designed and built solo, is the proof.',
-  'Alongside school I take freelance graphic design work: social media graphics, posters and logos. Before that I spent over a year in technical support, helping customers fix problems one step at a time.',
-  'For my OJT I want to join a team that ships real products, and grow as a UI/UX designer who can also build what I design.',
+  'I’m a Computer Science student at City College of Angeles who designs interfaces first, then builds them for real. I sketch screens in Figma and Stitch, build them with React, Flutter and Firebase, and use AI to get from idea to working product faster.',
+  'I’m looking for an OJT team that ships real products, where I can grow as a UI/UX designer who builds what I design.',
 ];
 
 export const jobAccess = {

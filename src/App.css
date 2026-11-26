@@ -246,7 +246,7 @@
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 5vw, 64px); }
-.about__body { display: grid; gap: 16px; max-width: 62ch; }
+.about__body { display: grid; gap: 16px; align-content: start; max-width: 62ch; padding-top: 4px; }
 .about__body p { font-size: 1.06rem; line-height: 1.65; }
 .about__body p:first-child { color: var(--ink); font-size: 1.18rem; }
 .about__body p:not(:first-child) { color: var(--muted); }
