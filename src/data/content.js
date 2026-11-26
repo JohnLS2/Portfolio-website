@@ -23,8 +23,7 @@ export const profile = {
   socials: [
     { label: 'GitHub', url: 'https://github.com/JohnLS2' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/johnls21/' },
-    { label: 'Instagram', url: 'https://www.instagram.com/ehh.john/' },
-    { label: 'Facebook', url: 'https://www.facebook.com/LeonardSalas21' },
+    { label: 'Email', url: 'mailto:johnsalasgt2@gmail.com' },
   ],
 };
 
