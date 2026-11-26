@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'motion/react';
 import { profile } from '../data/content';
 import PixelGalaxy from './PixelGalaxy';
+import Peeker from './Peeker';
 import SocialLinks from './SocialLinks';
 import { BlurFade } from './ui/blur-fade';
 import { BorderBeam } from './ui/border-beam';
@@ -36,6 +37,7 @@ export default function Hero({ onUniverse, onPreload }) {
       </div>
 
       <BlurFade delay={step(2)} className="hero__portal-wrap">
+        <Peeker />
         <button type="button" className="hero__portal" onClick={onUniverse} onPointerEnter={onPreload} onFocus={onPreload} onTouchStart={onPreload}>
           <PixelGalaxy />
           <span className="hero__legend" aria-hidden="true">

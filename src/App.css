@@ -439,3 +439,32 @@ html.universe-open { overflow: hidden; }
 .world-pin > .world-label { position: absolute; left: 0; bottom: 0; translate: -50% 0; }
 
 
+
+/* ---------- The void ghost peeking over the galaxy card ---------- */
+.hero__portal-wrap { position: relative; isolation: isolate; }
+.hero__portal-wrap .hero__portal { z-index: 1; }
+.peeker { position: absolute; top: 0; right: 34px; width: 112px; height: 0; pointer-events: none; }
+/* The body sits behind the card and rises from behind its top edge. */
+.peeker__body {
+  position: absolute; left: 0; bottom: -18px; width: 112px; z-index: 0;
+  transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
+  filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.55));
+}
+/* Hands are drawn in front of the card, over its edge. */
+.peeker__hands {
+  position: absolute; left: -4px; top: -10px; width: 120px; z-index: 2;
+  opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.3s ease;
+}
+.hero__portal-wrap:hover .peeker__body, .hero__portal-wrap:focus-within .peeker__body { transform: translateY(0); }
+.hero__portal-wrap:hover .peeker__hands, .hero__portal-wrap:focus-within .peeker__hands { opacity: 1; transform: none; transition-delay: 0.18s; }
+.peeker__star { transform-origin: 71px 9px; }
+.hero__portal-wrap:hover .peeker__star { animation: peeker-twinkle 1.6s ease-in-out infinite; }
+.hero__portal-wrap:hover .peeker__eyes { animation: peeker-blink 3.2s steps(1) 0.8s infinite; transform-origin: 60px 64px; }
+@keyframes peeker-twinkle { 50% { transform: scale(0.7) rotate(45deg); } }
+@keyframes peeker-blink { 0%, 92%, 100% { transform: none; } 94%, 98% { transform: scaleY(0.12); } }
+@media (prefers-reduced-motion: reduce) {
+  .peeker__body, .peeker__hands { transition: opacity 0.2s ease; }
+  .hero__portal-wrap:hover .peeker__star, .hero__portal-wrap:hover .peeker__eyes { animation: none; }
+}
+/* Touch screens have no hover: the ghost stays hidden there. */
+@media (hover: none) { .peeker { display: none; } }
