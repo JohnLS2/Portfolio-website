@@ -5,6 +5,7 @@ import { jobAccess } from '../data/content';
 import { AnimatedBeam } from './ui/animated-beam';
 import { MagicCard } from './ui/magic-card';
 import ZoomImage from './ZoomImage';
+import ZoomVideo from './ZoomVideo';
 
 function Facts() {
   const ref = useRef(null);
@@ -22,6 +23,9 @@ function Facts() {
 }
 
 function Shot({ app }) {
+  if (app.video) {
+    return <ZoomVideo video={app.video} title={`Job ACcess ${app.name.toLowerCase()} showcase`} className="ja-shot ja-shot--video" />;
+  }
   if (!app.image) {
     // No screenshot yet: a typographic cover, so the gap looks intentional.
     return <div className={`ja-shot ja-shot--type ja-shot--${app.imageShape}`} aria-hidden="true"><span>{app.name}</span></div>;
@@ -79,6 +83,12 @@ export default function JobAccess() {
           <p className="ja-tagline">{jobAccess.tagline}</p>
           <p>{jobAccess.summary}</p>
           <p className="ja-role"><strong>My role:</strong> {jobAccess.role}</p>
+          {jobAccess.live && (
+            <p className="ja-live">
+              <a className="btn btn--primary" href={jobAccess.live} target="_blank" rel="noopener">Visit jobaccess.app</a>
+              <span>The live employer portal. The job seeker app downloads from there too.</span>
+            </p>
+          )}
         </div>
         <Facts />
 
@@ -118,6 +128,24 @@ export default function JobAccess() {
             </>
           )}
         </div>
+
+        {jobAccess.flow && (
+          <div className="ja-flow">
+            <div className="ja-flow__head">
+              <h3>Designed first, then built</h3>
+              <p>A job seeker’s first few minutes, from my UI designs. Each screen leads to the next.</p>
+            </div>
+            <ol className="ja-flow__steps">
+              {jobAccess.flow.map((s) => (
+                <li key={s.title}>
+                  <ZoomImage src={s.image} alt={`Job ACcess app screen: ${s.title}. ${s.detail}`} title={`Job ACcess design: ${s.title}`} className="ja-flow__shot" />
+                  <strong>{s.title}</strong>
+                  <span>{s.detail}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
 
         <div className="ja-decisions">
           <h3>How I built it</h3>

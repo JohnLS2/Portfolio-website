@@ -3,7 +3,7 @@ import ZoomImage from './ZoomImage';
 
 export function MoreWork() {
   return (
-    <section className="section" aria-labelledby="more-title">
+    <section className="section" id="more-work" aria-labelledby="more-title">
       <div className="wrap">
         <div className="section-head"><h2 id="more-title">More work</h2></div>
         <ul className="rows">

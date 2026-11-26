@@ -110,6 +110,7 @@ export default function PixelGalaxy() {
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
       if (!onScreen || document.hidden || now - last < 80) return; // ~12 fps suits pixel art and saves battery
+      if (document.documentElement.classList.contains('universe-open')) return; // hidden behind the 3D view
       last = now; t += 0.03;
       draw(ctx, img, t);
     };

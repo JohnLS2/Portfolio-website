@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { profile } from '../data/content';
+import SocialLinks from './SocialLinks';
 
 // Web3Forms access keys are public by design (they only allow sending to the owner's inbox).
 // Set VITE_WEB3FORMS_KEY in .env.local, or in the GitHub Actions build env.
@@ -80,9 +81,7 @@ export default function Contact() {
             <p>I’m looking for a 500-hour OJT placement from January 2027, on-site or remote, and I take freelance UI and graphic design work. Questions about Job ACcess are welcome too.</p>
           </div>
           <CopyEmail />
-          <ul className="contact__socials">
-            {profile.socials.map((s) => <li key={s.label}><a href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
-          </ul>
+          <SocialLinks className="contact__socials" />
           <LocalTime />
         </div>
         <Form />

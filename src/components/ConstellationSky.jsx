@@ -105,6 +105,7 @@ export default function ConstellationSky() {
     const loop = (time) => {
       raf = requestAnimationFrame(loop);
       if (time - last < 33) return; // ~30 fps is plenty for a background
+      if (document.documentElement.classList.contains('universe-open')) return; // hidden behind the 3D view
       last = time;
       draw(time);
     };

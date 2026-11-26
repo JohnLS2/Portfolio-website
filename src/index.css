@@ -17,21 +17,11 @@
   --sky-line: #6A3FD1;
   --sky-glow: #B996FF;
 
-  /* Retro palette for the creative side: identical in both themes. */
-  --retro-bg: #1C1030;
-  --retro-ink: #FFF6E0;
-  --retro-yellow: #FFD23F;
-  --retro-pink: #FF5D8F;
-  --retro-green: #7AE582;
-  --retro-edge: #000000;
-
   /* The universe window is always dark, like the 3D view. */
   --space: #07040D;
 
   --f-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
   --f-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-pixel: 'Press Start 2P', 'Courier New', monospace;
-
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1120px;
   --radius: 10px;

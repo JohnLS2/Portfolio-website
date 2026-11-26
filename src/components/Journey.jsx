@@ -1,4 +1,5 @@
 import { journey, certificates } from '../data/content';
+import ZoomImage from './ZoomImage';
 
 export default function Journey() {
   return (
@@ -21,22 +22,14 @@ export default function Journey() {
           <>
             <h3 className="certs__title">Certificates</h3>
             <ul className="certs">
-              {certificates.map((c) => {
-                const body = (
-                  <>
-                    <strong>{c.title}</strong>
-                    <span>{c.year ? `${c.issuer}, ${c.year}` : c.issuer}</span>
-                  </>
-                );
-                // Only certificates with a proof link are clickable.
-                return (
-                  <li key={c.title}>
-                    {c.url
-                      ? <a className="certs__card" href={c.url} target="_blank" rel="noopener">{body}</a>
-                      : <div className="certs__card">{body}</div>}
-                  </li>
-                );
-              })}
+              {certificates.map((c) => (
+                <li key={c.title} className="certs__card">
+                  {/* The certificate itself: click to see it full size. */}
+                  {c.image && <ZoomImage src={c.image} alt={`Certificate: ${c.title}, ${c.issuer}`} title={c.title} className="certs__shot" />}
+                  <strong>{c.title}</strong>
+                  <span>{c.date ? `${c.issuer}, ${c.date}` : c.issuer}</span>
+                </li>
+              ))}
             </ul>
           </>
         )}

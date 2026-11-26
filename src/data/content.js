@@ -9,11 +9,12 @@ export const profile = {
   title: 'UI/UX designer, web developer and software developer',
   // Chosen by John on 2026-11-25.
   statement: 'I like making things out of what’s in my head: UI designs, graphics, and the apps behind them. AI helps me get from idea to working product.',
-  status: 'Looking for a 500-hour OJT placement from January 2027, on-site or remote.',
+  status: 'Open to OJT from January 2027', // details (500 hours, on-site or remote) are in About, Journey and Contact
   location: 'Angeles City, Pampanga',
   timeZone: 'Asia/Manila',
   photo: `${base}profile.jpg`,
-  resumeUrl: null, // e.g. `${base}resume.pdf` once the PDF is added to /public
+  // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
+  resumeUrl: `${base}John-Salas-Resume.pdf`,
   email: 'johnsalasgt2@gmail.com',
   socials: [
     { label: 'GitHub', url: 'https://github.com/JohnLS2' },
@@ -23,10 +24,20 @@ export const profile = {
   ],
 };
 
+// DRAFT written from what John has said about himself (2026-11-26). John to correct anything that isn't him.
+export const about = [
+  'I’m a Computer Science student at City College of Angeles, graduating in June 2027. I’ve been coding since 2021, but the part that pulls me in comes before the code: working out how something should look, feel and flow.',
+  'I design screens in Figma and Stitch, then build them for real with React, Flutter and Firebase. AI tools let me take an idea from my head to a working app far faster than I could alone. Job ACcess, three apps I designed and built solo, is the proof.',
+  'Alongside school I take freelance graphic design work: social media graphics, posters and logos. Before that I spent over a year in technical support, helping customers fix problems one step at a time.',
+  'For my OJT I want to join a team that ships real products, and grow as a UI/UX designer who can also build what I design.',
+];
+
 export const jobAccess = {
   name: 'Job ACcess',
   tagline: 'Connecting Angeles City to the future',
   stage: 'Capstone project, final defense on December 11, 2026',
+  // Live employer portal; the job seeker app is downloaded from there too (confirmed 2026-11-26).
+  live: 'https://jobaccess.app',
   summary:
     'Job seekers take a skills assessment built around Angeles City schools and courses, then get jobs matched to what they can actually do. Employers post openings and review ranked applicants. Admins watch the whole platform live.',
   // Confirmed by John on 2026-11-25: he wrote all the code; teammates wrote the research paper.
@@ -37,6 +48,15 @@ export const jobAccess = {
     { value: 1, label: 'developer: I built it solo' },
     { value: 3, label: 'apps on one shared backend' },
     { value: 36, label: 'automated test suites in the web apps' },
+  ],
+  // The job seeker's first run, from John's UI design document (Downloads/UI Design.pdf).
+  flow: [
+    { image: `${base}job-access-flow/step-1.jpg`, title: 'Welcome', detail: 'One clear way in: get started, or sign in.' },
+    { image: `${base}job-access-flow/step-2.jpg`, title: 'Starting point', detail: 'Senior high or college graduate sets the path.' },
+    { image: `${base}job-access-flow/step-3.jpg`, title: 'Degree', detail: 'The exact course, so the questions fit.' },
+    { image: `${base}job-access-flow/step-4.jpg`, title: 'Core skills', detail: 'Skills and how strong each one is.' },
+    { image: `${base}job-access-flow/step-5.jpg`, title: 'Results', detail: 'A score for every skill tested.' },
+    { image: `${base}job-access-flow/step-6.jpg`, title: 'Matched jobs', detail: 'Recommended, saved and remote jobs.' },
   ],
   // Engineering decisions, taken from the code and READMEs.
   decisions: [
@@ -56,9 +76,13 @@ export const jobAccess = {
       id: 'seeker',
       name: 'Job seeker app',
       platform: 'Mobile app, Flutter',
-      image: `${base}project-job-access-app.png`,
-      imageAlt: 'Job ACcess app splash screen with the salakot logo on a green background',
-      imageShape: 'phone',
+      // Showcase videos made by John (2026-11-26). Originals in content/videos/, compressed to 720p.
+      video: {
+        src: `${base}job-access-app-showcase.mp4`,
+        preview: `${base}job-access-app-showcase-preview.mp4`,
+        poster: `${base}job-access-app-showcase-poster.jpg`,
+      },
+      imageShape: 'wide',
       points: [
         'Skills assessment by senior high track or college course',
         'AI-generated quizzes, sent through a secure backend so no keys live in the app',
@@ -72,8 +96,11 @@ export const jobAccess = {
       id: 'employer',
       name: 'Employer portal',
       platform: 'Web app, React',
-      image: `${base}project-job-access-web.png`,
-      imageAlt: 'Job ACcess employer portal landing page: "Find your next great hire" over an aerial view of Angeles City',
+      video: {
+        src: `${base}job-access-employer-showcase.mp4`,
+        preview: `${base}job-access-employer-showcase-preview.mp4`,
+        poster: `${base}job-access-employer-showcase-poster.jpg`,
+      },
       imageShape: 'wide',
       points: [
         'Post jobs with the skills and location they need',
@@ -87,7 +114,9 @@ export const jobAccess = {
       id: 'admin',
       name: 'Admin dashboard',
       platform: 'Web app, React',
-      image: null, // screenshot with demo data wanted
+      // Placeholder from John (2026-11-26): the login screen. Swap for a dashboard view with demo data later.
+      image: `${base}project-job-access-admin.jpg`,
+      imageAlt: 'Job ACcess admin portal sign-in screen: "Secure Admin Portal, Angeles City" with email and password fields on a dark green grid',
       imageShape: 'wide',
       points: [
         'Live count of who is using the app right now',
@@ -114,9 +143,11 @@ export const otherWork = [
   {
     name: 'Diabetes Health Analytics',
     kind: 'Power BI dashboard',
-    summary: 'Analysis of 100,000 patient records using the CLEAN and DASH frameworks to find the main clinical risk factors for diabetes.',
-    image: null, // screenshot wanted
-    stack: ['Power BI', 'Data cleaning'],
+    // From the repo README (2026-11-26).
+    summary: 'Cleaned 100,000 patient records with the CLEAN framework (removed duplicates, fixed 35,816 missing smoking entries), modeled them as a star schema, and built a cross-filtering dashboard. Findings: blood glucose is the strongest marker, risk climbs sharply from age 60, and hypertension and diabetes often appear together.',
+    image: `${base}project-diabetes.jpg`,
+    imageAlt: 'Power BI dashboard: total patients, diabetes rate, average BMI and blood glucose, with charts by age group, gender, smoking history, race and location',
+    stack: ['Power BI', 'DAX', 'Star schema', 'Data cleaning'],
     live: null,
     code: 'https://github.com/JohnLS2/Diabetes-Health-Analytics-Dashboard',
   },
@@ -173,11 +204,13 @@ export const constellations = [
   {
     name: 'AI and media',
     tools: [
-      { name: 'ChatGPT', mono: 'GPT', x: 16, y: 34 },
-      { name: 'Higgsfield', mono: 'H', x: 52, y: 72 },
-      { name: 'Google Flow', mono: 'Fl', x: 86, y: 26 },
+      { name: 'ChatGPT', mono: 'GPT', x: 10, y: 32 },
+      { name: 'Claude', icon: 'siClaude', x: 30, y: 76 },
+      { name: 'Gemini', icon: 'siGooglegemini', x: 50, y: 22 },
+      { name: 'Higgsfield', mono: 'H', x: 70, y: 74 },
+      { name: 'Google Flow', mono: 'Fl', x: 90, y: 30 },
     ],
-    links: [[0, 1], [1, 2]],
+    links: [[0, 1], [1, 2], [0, 2], [2, 3], [3, 4], [2, 4]],
   },
   {
     name: 'Workflow',
@@ -208,21 +241,12 @@ export const journey = [
   { when: 'June 2027', title: 'BS Computer Science, City College of Angeles', detail: 'Expected graduation. Coursework includes Human-Computer Interaction, Software Engineering, Information Management, and Data Structures and Algorithms.' },
 ];
 
-// From the résumé. Add `year` and `url` (a link to the certificate) when available.
+// From John's certificate PDFs (2026-11-26), newest first. Images in public/certificates/.
 export const certificates = [
-  { title: 'CCNA: Enterprise Networking, Security, and Automation', issuer: 'Cisco Networking Academy' },
-  { title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy' },
-  { title: 'Introduction to AI Literacy and Responsible Use', issuer: 'CHED' },
-  { title: 'Introduction to Semiconductor Manufacturing', issuer: 'UP Open University' },
-  { title: 'Industrial Electronics for Semiconductor Manufacturing (Foundation)', issuer: 'UP Open University' },
-  { title: 'Semiconductor Materials Physics (Foundation)', issuer: 'UP Open University' },
+  { title: 'Introduction to AI Literacy and Responsible Use', issuer: 'CHED, with Mapúa University', date: 'Sep 2026', image: `${base}certificates/cert-ai-literacy.jpg` },
+  { title: 'Introduction to Semiconductor Manufacturing', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-intro.jpg` },
+  { title: 'Industrial Electronics for Semiconductor Manufacturing (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-electronics.jpg` },
+  { title: 'Semiconductor Materials Physics (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-physics.jpg` },
+  { title: 'CCNA: Enterprise Networking, Security, and Automation', issuer: 'Cisco Networking Academy', date: 'Jun 2026', image: `${base}certificates/cert-ccna-ensa.jpg` },
+  { title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy', date: 'Feb 2026', image: `${base}certificates/cert-ccna-srwe.jpg` },
 ];
-
-export const creative = {
-  now: [
-    ['Learning', 'React Three Fiber'],
-    ['Building', 'This portfolio, and a 3D universe for it'],
-  ],
-  firstCode: '2021-05-28T00:00:00+08:00',
-  showContributions: false, // turn on once GitHub counts private contributions
-};

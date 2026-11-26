@@ -1,10 +1,12 @@
 import { profile } from '../data/content';
 import ThemeToggle from './ThemeToggle';
+import { ScrollBar } from './Roadmap';
 
 const LINKS = [
+  ['#about', 'About'],
   ['#work', 'Work'],
+  ['#stack', 'Stack'],
   ['#journey', 'Journey'],
-  ['#creative', 'Creative side'],
   ['#contact', 'Contact'],
 ];
 
@@ -23,6 +25,7 @@ export default function Nav() {
           <ThemeToggle />
         </div>
       </div>
+      <ScrollBar />
     </header>
   );
 }

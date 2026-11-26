@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   siReact, siJavascript, siHtml5, siCss, siTailwindcss, siVite, siBootstrap, siFlutter, siDart,
   siFirebase, siNodedotjs, siExpress, siMysql, siFigma, siGit, siGithub, siVercel, siGithubpages,
+  siClaude, siGooglegemini,
 } from 'simple-icons';
 import { constellations } from '../data/content';
 
@@ -10,6 +11,7 @@ import { constellations } from '../data/content';
 const ICONS = {
   siReact, siJavascript, siHtml5, siCss, siTailwindcss, siVite, siBootstrap, siFlutter, siDart,
   siFirebase, siNodedotjs, siExpress, siMysql, siFigma, siGit, siGithub, siVercel, siGithubpages,
+  siClaude, siGooglegemini,
 };
 
 // Near-black brand colours (Express, GitHub, Vercel) would vanish on the night sky: use the text colour.
