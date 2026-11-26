@@ -58,13 +58,6 @@ export const jobAccess = {
     { image: `${base}job-access-flow/step-5.jpg`, title: 'Results', detail: 'A score for every skill tested.' },
     { image: `${base}job-access-flow/step-6.jpg`, title: 'Matched jobs', detail: 'Recommended, saved and remote jobs.' },
   ],
-  // Engineering decisions, taken from the code and READMEs.
-  decisions: [
-    { title: 'No secret keys on the phone', detail: 'The app asks Cloud Functions for AI quizzes and job listings, so the OpenAI and JSearch keys never ship inside the app.' },
-    { title: 'One backend, three apps', detail: 'Seekers, employers and admins share one Firebase project, so a hire made in the employer portal shows up on the admin dashboard instantly.' },
-    { title: 'Honest “online now” count', detail: 'Live presence uses Realtime Database disconnect detection, so the admin count reflects who is really connected, not a flag that goes stale.' },
-    { title: 'Locked-down accounts', detail: 'Employers and admins sign in with two-factor authentication, admin access needs an allow-list, and sensitive actions are written to audit logs.' },
-  ],
   // The three apps share one Firebase backend.
   backend: {
     name: 'Shared backend',

@@ -147,17 +147,6 @@ export default function JobAccess() {
           </div>
         )}
 
-        <div className="ja-decisions">
-          <h3>How I built it</h3>
-          <ul>
-            {jobAccess.decisions.map((d) => (
-              <li key={d.title}>
-                <strong>{d.title}</strong>
-                <p>{d.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
