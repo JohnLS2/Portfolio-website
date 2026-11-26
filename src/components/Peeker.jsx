@@ -1,13 +1,16 @@
+import { useState } from 'react';
 import { profile } from '../data/content';
 
 // An original little void ghost that lives in the galaxy card. It hides behind the card's top edge
 // and peeks over the top-right corner when the card is hovered or focused. Decorative only.
 export default function Peeker() {
+  const [missing, setMissing] = useState(false);
   // A supplied image replaces the ghost: it rises from behind the card's top edge, in front of the card.
-  if (profile.peekerImage) {
+  // If the file isn't there, fall back to the ghost.
+  if (profile.peekerImage && !missing) {
     return (
       <span className="peeker peeker--image" aria-hidden="true">
-        <span className="peeker__clip"><img src={profile.peekerImage} alt="" /></span>
+        <span className="peeker__clip"><img src={profile.peekerImage} alt="" onError={() => setMissing(true)} /></span>
       </span>
     );
   }

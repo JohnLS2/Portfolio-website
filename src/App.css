@@ -473,11 +473,12 @@ html.universe-open { overflow: hidden; }
 @media (hover: none) { .peeker { display: none; } }
 
 /* Peeker using a supplied image: clipped at the card's edge so it hides fully until hover. */
-.peeker--image { width: 170px; right: 24px; }
-.peeker__clip { position: absolute; left: 0; bottom: -16px; width: 170px; height: 190px; overflow: hidden; z-index: 2; }
+.peeker--image { width: 200px; right: 20px; }
+/* The glow goes on the clipping box, so it's drawn around the visible character instead of being cut off. */
+.peeker__clip { position: absolute; left: 0; bottom: -10px; width: 200px; height: 190px; overflow: hidden; z-index: 2; filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.75)); }
 .peeker__clip img {
   position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform: translateY(105%); opacity: 0;
-  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s ease; filter: drop-shadow(0 0 16px rgba(155, 92, 255, 0.6));
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1), opacity 0.2s ease;
 }
 .hero__portal-wrap:hover .peeker__clip img, .hero__portal-wrap:focus-within .peeker__clip img { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .peeker__clip img { transition: transform 0.2s ease; } }
