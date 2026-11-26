@@ -144,8 +144,8 @@ function FunPlanet() {
 }
 
 // ---------- Emphasis helpers (TEMPORARY options while John picks: see fx in Universe.jsx) ----------
-// Orbits pull in and planets grow when fx.big is on.
-export const ORBIT_K = (fx) => (fx.big ? 0.82 : 1);
+// fx.close pulls the orbits in; fx.big grows the planets. They combine.
+export const ORBIT_K = (fx) => (fx.close ? 0.82 : 1);
 export const SIZE_K = (fx) => (fx.big ? 1.6 : 1);
 
 function OrbitPath({ world, fx }) {
@@ -274,7 +274,7 @@ export default function Worlds({ hovered, onHover, onSelect, labelEls, worldPos,
   const common = { fx, labelEls, worldPos, onHover, onSelect };
   return (
     <>
-      {WORLDS.map((w) => <OrbitPath key={w.key + fx.big} world={w} fx={fx} />)}
+      {WORLDS.map((w) => <OrbitPath key={w.key + fx.close} world={w} fx={fx} />)}
       <OrbitingWorld world={WORLDS[0]} hovered={hovered === 'pro'} {...common}>
         <ProPlanet />
       </OrbitingWorld>

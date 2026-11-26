@@ -16,7 +16,8 @@ const ARRIVE = 2.3, LEAVE = 1.35;            // seconds
 
 // TEMPORARY while John picks how to emphasise the worlds: each option can be switched on and off live.
 const FX_OPTIONS = [
-  ['big', 'Bigger, closer worlds'],
+  ['big', 'Bigger worlds'],
+  ['close', 'Closer worlds'],
   ['low', 'Lower camera'],
   ['tags', 'Name tags'],
   ['beacon', 'Glow beacons'],
@@ -24,7 +25,7 @@ const FX_OPTIONS = [
   ['focus', 'Hover focus'],
   ['intro', 'Arrival intro'],
 ];
-const FX_DEFAULT = { big: true, low: false, tags: true, beacon: true, trails: false, focus: true, intro: false };
+const FX_DEFAULT = { big: true, close: true, low: false, tags: true, beacon: true, trails: false, focus: true, intro: false };
 
 // Resting camera. On narrow (phone) screens it sits higher and further back, so the whole
 // galaxy and both worlds fit instead of just the black hole. `low` drops it toward the disk.
