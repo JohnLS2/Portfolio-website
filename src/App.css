@@ -694,25 +694,16 @@ html.universe-open { overflow: hidden; }
 
 /* Framed slots (gallery pieces and video screens). */
 .r-grid { list-style: none; margin: 6px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
-.r-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .r-slot { display: grid; gap: 10px; font: 8px/1.6 var(--r-pixel); color: var(--r-ink); }
 .r-slot__media {
   display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; background: #120A20; border: 0; padding: 0;
   box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px #5B3F86;
 }
 .r-slot__media img, .r-slot__media video { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
-.r-grid--two .r-slot__media { aspect-ratio: 16 / 10; }
 .r-slot--empty .r-slot__media b { font: 22px/1 var(--r-pixel); color: var(--r-yellow); text-shadow: 3px 3px 0 var(--r-edge); animation: r-bob 1.6s steps(4) infinite; }
 .r-slot--empty > span:last-child { color: #A99BC4; }
-.r-slot__media--screen { background: repeating-linear-gradient(0deg, #1A1030 0 2px, #241540 2px 4px); }
-.r-slot__media--screen b { font-size: 9px !important; color: var(--r-green) !important; animation: blink 1.2s steps(1) infinite !important; }
 @keyframes r-bob { 50% { transform: translateY(-4px); } }
 
-/* Inventory of tools. */
-.r-items { list-style: none; margin: 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 14px 12px; }
-.r-item { display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 12.5px; color: var(--r-ink); }
-.r-item__box { display: grid; place-items: center; width: 52px; height: 52px; background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
-.r-item__box b { font: 10px/1 var(--r-pixel); color: var(--r-yellow); }
 
 /* Quest log. */
 .r-quests { list-style: none; margin: 6px; padding: 0; display: grid; gap: 20px; }
@@ -753,7 +744,7 @@ html.universe-open { overflow: hidden; }
   .r-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .r-cursor, .r-menu__arrow, .r-slot--empty .r-slot__media b, .r-slot__media--screen b, .r-quest__head b[data-active] { animation: none !important; }
+  .r-cursor, .r-menu__arrow, .r-slot--empty .r-slot__media b, .r-quest__head b[data-active] { animation: none !important; }
 }
 
 /* ---------- Hidden coins (found coins are remembered on the visitor's device) ---------- */

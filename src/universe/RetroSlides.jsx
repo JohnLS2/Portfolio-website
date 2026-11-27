@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { siClaude, siFigma, siGooglegemini } from 'simple-icons';
-import { constellations, creative, journey, profile } from '../data/content';
+import { creative, journey, profile } from '../data/content';
 import ZoomImage from '../components/ZoomImage';
-import ZoomVideo from '../components/ZoomVideo';
 import DeckShell from './DeckShell';
 import Coin, { PixelCoin } from '../components/Coin';
 import { COIN_TOTAL, resetCoins, useCoins } from '../lib/coins';
@@ -10,8 +8,6 @@ import { sfx } from '../lib/sfx';
 
 // The creative world as a retro game: title screen, stage select, pixel dialog boxes.
 // Real content only. Gallery and video slots stay "coming soon" until John adds pieces in content.js.
-
-const ICONS = { siClaude, siFigma, siGooglegemini };
 
 // Types its text out like a game dialog (instantly for reduced motion).
 function Typed({ text }) {
@@ -127,48 +123,6 @@ function Now() {
   );
 }
 
-function Tool({ tool }) {
-  const icon = tool.icon && ICONS[tool.icon];
-  return (
-    <li className="r-item">
-      <span className="r-item__box" aria-hidden="true">
-        {icon ? <svg viewBox="0 0 24 24" width="22" height="22"><path d={icon.path} fill={`#${icon.hex}`} /></svg> : <b>{tool.mono}</b>}
-      </span>
-      <span>{tool.name}</span>
-    </li>
-  );
-}
-
-function AiLab() {
-  const group = (name) => constellations.find((g) => g.name === name)?.tools || [];
-  const videos = creative.videos;
-  return (
-    <>
-      <h2 className="r-title" id="s-title">AI Lab</h2>
-      <p className="r-text">The tools I make visuals and media with.</p>
-      <p className="r-label">Items: AI and media</p>
-      <ul className="r-items">{group('AI and media').map((t) => <Tool key={t.name} tool={t} />)}</ul>
-      <p className="r-label">Items: Design</p>
-      <ul className="r-items">{group('Design').map((t) => <Tool key={t.name} tool={t} />)}</ul>
-      <p className="r-label">Screens</p>
-      <ul className="r-grid r-grid--two">
-        {videos.map((v) => (
-          <li key={v.title} className="r-slot">
-            <ZoomVideo video={{ src: v.src, preview: v.src, poster: v.poster }} title={v.title} className="r-slot__media" />
-            <span>{v.tool || v.title}</span>
-          </li>
-        ))}
-        {Array.from({ length: Math.max(0, 2 - videos.length) }, (_, i) => (
-          <li key={`screen-${i}`} className="r-slot r-slot--empty" aria-label="Empty screen, AI clip coming soon">
-            <span className="r-slot__media r-slot__media--screen" aria-hidden="true"><b>No signal</b></span>
-            <span aria-hidden="true">Coming soon</span>
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
 function Quests() {
   const quests = journey.filter((j) => j.quest).slice().reverse();
   return (
@@ -232,7 +186,6 @@ const DECK = [
   { key: 'gallery', tab: 'Gallery', Body: Gallery },
   { key: 'into', tab: 'Faves', title: 'Things I’m into', Body: Interests },
   { key: 'now', tab: 'Now', Body: Now },
-  { key: 'ailab', tab: 'AI Lab', Body: AiLab },
   { key: 'quests', tab: 'Quest log', Body: Quests },
   { key: 'save', tab: 'Save point', Body: SavePoint },
 ];

@@ -237,12 +237,11 @@ export const certificates = [
 ];
 
 // The creative world (the 8-bit planet in the 3D universe). Retro-styled slides.
-// gallery and videos are empty until John sends his pieces; empty slots show as "coming soon".
+// gallery is empty until John sends his pieces; empty slots show as "coming soon".
 // Journey entries marked quest: true appear in its Quest log.
 export const creative = {
   intro: 'The other side of me: my art, the things I love and what I’m up to. Pick a stage.',
   gallery: [], // drawings, paintings and design pieces: { image, title, kind }, e.g. { image: `${base}creative/piece-1.jpg`, title: 'Untitled', kind: 'Watercolor, 2024' }
-  videos: [],  // { src, poster, title, tool } AI clips, e.g. made in Higgsfield or Google Flow
   // Things I'm into: John to fill in. { type: 'Game' | 'Music' | 'Show', name, why }
   interests: [],
   // Now: John to fill in. Keep it to 2-4 lines so it doesn't go stale. { label: 'Learning', value: '...' }
