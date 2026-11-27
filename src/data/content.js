@@ -17,7 +17,7 @@ export const profile = {
   // Set to null to show nothing there.
   peekerImage: `${base}my-companion.png`,
   // The thought cloud above the companion. Set to null for no cloud.
-  peekerSays: 'Click below to explore my 3D universe!', //   keeps "3D universe" on one line
+  peekerSays: 'Click below to explore my 3D\u00A0universe!', // \u00A0 keeps "3D universe" together on one line
   showPhoto: true, // trial: John deciding whether to keep the photo at all
   // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
   resumeUrl: `${base}John-Salas-Resume.pdf`,
