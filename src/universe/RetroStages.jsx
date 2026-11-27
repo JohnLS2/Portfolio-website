@@ -42,7 +42,7 @@ export function Gallery() {
       <ul className="r-grid">
         {pieces.map((p) => (
           <li key={p.title} className="r-slot">
-            <ZoomImage src={p.image} alt={p.title} title={p.title} className="r-slot__media" />
+            <ZoomImage src={p.image} thumb={p.thumb} alt={p.title} title={p.title} className="r-slot__media" />
             <span className="r-slot__title">{p.title}</span>
             {p.kind && <span className="r-slot__kind">{p.kind}</span>}
           </li>

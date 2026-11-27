@@ -46,7 +46,7 @@ function Work() {
           <figure key={app.id} className="s-tile">
             {app.video
               ? <ZoomVideo video={app.video} title={`Job ACcess ${app.name.toLowerCase()} showcase`} className="s-tile__media" />
-              : <ZoomImage src={app.image} alt={app.imageAlt} title={`Job ACcess ${app.name.toLowerCase()}`} className="s-tile__media" />}
+              : <ZoomImage src={app.image} thumb={app.thumb} alt={app.imageAlt} title={`Job ACcess ${app.name.toLowerCase()}`} className="s-tile__media" />}
             <figcaption>{app.name}</figcaption>
           </figure>
         ))}
@@ -63,7 +63,7 @@ function More() {
       <div className="s-projects">
         {otherWork.map((w) => (
           <article key={w.name} className="s-project">
-            {w.image && <ZoomImage src={w.image} alt={w.imageAlt} title={w.name} className="s-tile__media" />}
+            {w.image && <ZoomImage src={w.image} thumb={w.thumb} alt={w.imageAlt} title={w.name} className="s-tile__media" />}
             <div className="s-project__text">
               <h3>{w.name}</h3>
               <p className="s-project__kind">{w.kind}</p>

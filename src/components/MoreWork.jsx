@@ -10,7 +10,7 @@ export function MoreWork() {
           {otherWork.map((w) => (
             <li key={w.name} className="row">
               {w.image
-                ? <ZoomImage src={w.image} alt={w.imageAlt} title={w.name} className="row__thumb" />
+                ? <ZoomImage src={w.image} thumb={w.thumb} alt={w.imageAlt} title={w.name} className="row__thumb" />
                 : <div className="row__thumb row__thumb--type" aria-hidden="true"><span>{w.name}</span></div>}
               <div className="row__body">
                 <h3>{w.name} <span className="row__kind">{w.kind}</span></h3>

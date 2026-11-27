@@ -27,7 +27,7 @@ export default function Journey() {
               {certificates.map((c) => (
                 <li key={c.title} className="certs__card">
                   {/* The certificate itself: click to see it full size. */}
-                  {c.image && <ZoomImage src={c.image} alt={`Certificate: ${c.title}, ${c.issuer}`} title={c.title} className="certs__shot" />}
+                  {c.image && <ZoomImage src={c.image} thumb={c.thumb} alt={`Certificate: ${c.title}, ${c.issuer}`} title={c.title} className="certs__shot" />}
                   <strong>{c.title}</strong>
                   <span>{c.date ? `${c.issuer}, ${c.date}` : c.issuer}</span>
                 </li>

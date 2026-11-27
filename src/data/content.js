@@ -100,7 +100,7 @@ export const jobAccess = {
       name: 'Admin dashboard',
       platform: 'Web app, React',
       // Placeholder from John (2026-11-26): the login screen. Swap for a dashboard view with demo data later.
-      image: `${base}project-job-access-admin.jpg`,
+      image: `${base}project-job-access-admin.jpg`, thumb: `${base}project-job-access-admin-thumb.webp`,
       imageAlt: 'Job ACcess admin portal sign-in screen: "Secure Admin Portal, Angeles City" with email and password fields on a dark green grid',
       imageShape: 'wide',
       points: [
@@ -119,7 +119,7 @@ export const otherWork = [
     name: 'Sweat Hard Fitness Gym',
     kind: 'Freelance client project, 2023',
     summary: 'Website and staff system for a real gym in Pandan, Angeles City (now TP PowerHouse Gym). Visitors see membership plans and training programs; staff manage member records, payments and attendance without paper logbooks.',
-    image: `${base}project-gym.png`,
+    image: `${base}project-gym.webp`, thumb: `${base}project-gym-thumb.webp`,
     imageAlt: 'Sweat Hard Fitness Gym homepage with the headline "Sweat hard to change for the better"',
     stack: ['HTML', 'CSS', 'JavaScript'],
     live: null, // John wants this to link to the code only. Live site: https://johnls2.github.io/Gym-Advertisement/
@@ -130,7 +130,7 @@ export const otherWork = [
     kind: 'Power BI dashboard',
     // From the repo README (2026-11-26).
     summary: 'Cleaned 100,000 patient records with the CLEAN framework (removed duplicates, fixed 35,816 missing smoking entries), modeled them as a star schema, and built a cross-filtering dashboard. Findings: blood glucose is the strongest marker, risk climbs sharply from age 60, and hypertension and diabetes often appear together.',
-    image: `${base}project-diabetes.jpg`,
+    image: `${base}project-diabetes.jpg`, thumb: `${base}project-diabetes-thumb.webp`,
     imageAlt: 'Power BI dashboard: total patients, diabetes rate, average BMI and blood glucose, with charts by age group, gender, smoking history, race and location',
     stack: ['Power BI', 'DAX', 'Star schema', 'Data cleaning'],
     live: null,
@@ -228,12 +228,12 @@ export const journey = [
 
 // From John's certificate PDFs (2026-11-26), newest first. Images in public/certificates/.
 export const certificates = [
-  { title: 'Introduction to AI Literacy and Responsible Use', issuer: 'CHED, with Mapúa University', date: 'Sep 2026', image: `${base}certificates/cert-ai-literacy.jpg` },
-  { title: 'Introduction to Semiconductor Manufacturing', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-intro.jpg` },
-  { title: 'Industrial Electronics for Semiconductor Manufacturing (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-electronics.jpg` },
-  { title: 'Semiconductor Materials Physics (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-physics.jpg` },
-  { title: 'CCNA: Enterprise Networking, Security, and Automation', issuer: 'Cisco Networking Academy', date: 'Jun 2026', image: `${base}certificates/cert-ccna-ensa.jpg` },
-  { title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy', date: 'Feb 2026', image: `${base}certificates/cert-ccna-srwe.jpg` },
+  { title: 'Introduction to AI Literacy and Responsible Use', issuer: 'CHED, with Mapúa University', date: 'Sep 2026', image: `${base}certificates/cert-ai-literacy.jpg`, thumb: `${base}certificates/cert-ai-literacy-thumb.webp` },
+  { title: 'Introduction to Semiconductor Manufacturing', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-intro.jpg`, thumb: `${base}certificates/cert-semi-intro-thumb.webp` },
+  { title: 'Industrial Electronics for Semiconductor Manufacturing (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-electronics.jpg`, thumb: `${base}certificates/cert-semi-electronics-thumb.webp` },
+  { title: 'Semiconductor Materials Physics (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-physics.jpg`, thumb: `${base}certificates/cert-semi-physics-thumb.webp` },
+  { title: 'CCNA: Enterprise Networking, Security, and Automation', issuer: 'Cisco Networking Academy', date: 'Jun 2026', image: `${base}certificates/cert-ccna-ensa.jpg`, thumb: `${base}certificates/cert-ccna-ensa-thumb.webp` },
+  { title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy', date: 'Feb 2026', image: `${base}certificates/cert-ccna-srwe.jpg`, thumb: `${base}certificates/cert-ccna-srwe-thumb.webp` },
 ];
 
 // The creative world (the 8-bit planet in the 3D universe). Retro-styled slides.
@@ -244,9 +244,9 @@ export const creative = {
   // From John's photos (2026-11-28), straightened and cleaned up; school title blocks cropped out.
   // Titles are descriptive placeholders until John names them. frame: which wall frame in the pixel room.
   gallery: [
-    { image: `${base}creative/painting-gold-and-black.jpg`, title: 'Gold and black', kind: 'Painting on canvas', frame: 3 },
-    { image: `${base}creative/art-history-plate.jpg`, title: 'Art history plate', kind: 'Ink and pencil, 2026', frame: 1 },
-    { image: `${base}creative/ink-studies.jpg`, title: 'Ink studies', kind: 'Pen and ink', frame: 2 },
+    { image: `${base}creative/painting-gold-and-black.jpg`, thumb: `${base}creative/painting-gold-and-black-thumb.webp`, title: 'Gold and black', kind: 'Painting on canvas', frame: 3 },
+    { image: `${base}creative/art-history-plate.jpg`, thumb: `${base}creative/art-history-plate-thumb.webp`, title: 'Art history plate', kind: 'Ink and pencil, 2026', frame: 1 },
+    { image: `${base}creative/ink-studies.jpg`, thumb: `${base}creative/ink-studies-thumb.webp`, title: 'Ink studies', kind: 'Pen and ink', frame: 2 },
   ],
   // Things I'm into: John to fill in. { type: 'Game' | 'Music' | 'Show', name, why }
   // From John (2026-11-28). Add a why: '...' to any item to show a one-liner under it.

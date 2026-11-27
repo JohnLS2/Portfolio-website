@@ -31,7 +31,7 @@ function Shot({ app }) {
     // No screenshot yet: a typographic cover, so the gap looks intentional.
     return <div className={`ja-shot ja-shot--type ja-shot--${app.imageShape}`} aria-hidden="true"><span>{app.name}</span></div>;
   }
-  return <ZoomImage src={app.image} alt={app.imageAlt} title={`Job ACcess ${app.name.toLowerCase()}`} className={`ja-shot ja-shot--${app.imageShape}`} />;
+  return <ZoomImage src={app.image} thumb={app.thumb} alt={app.imageAlt} title={`Job ACcess ${app.name.toLowerCase()}`} className={`ja-shot ja-shot--${app.imageShape}`} />;
 }
 
 // The first two points show; the rest and the tech stack open with "Show more".

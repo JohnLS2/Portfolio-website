@@ -42,7 +42,7 @@ function RoomCanvas({ bonus, hover }) {
     // Hang John's real pieces in the frames once their images load.
     Promise.all([1, 2, 3].map((n) => {
       const piece = inFrame(creative.gallery, n);
-      return piece ? framePixels(piece.image, ...FRAME_INNER[n]) : null;
+      return piece ? framePixels(piece.thumb || piece.image, ...FRAME_INNER[n]) : null;
     })).then(([a1, a2, a3]) => {
       if (!alive) return;
       lights = buildLights(buildScene({ bonus, art: { 1: a1, 2: a2, 3: a3 } }));
