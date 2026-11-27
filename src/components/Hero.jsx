@@ -1,5 +1,7 @@
+import { useRef } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { profile } from '../data/content';
+import CardPointer from './CardPointer';
 import PixelGalaxy from './PixelGalaxy';
 import Peeker from './Peeker';
 import SocialLinks from './SocialLinks';
@@ -12,6 +14,7 @@ const step = (i) => 0.08 + i * 0.09;
 
 export default function Hero({ onUniverse, onPreload }) {
   const reduce = useReducedMotion();
+  const portal = useRef(null);
   return (
     <section className="hero wrap" id="top" aria-labelledby="hero-name">
       <div className="hero__text">
@@ -38,7 +41,7 @@ export default function Hero({ onUniverse, onPreload }) {
 
       <BlurFade delay={step(2)} className="hero__portal-wrap">
         <Peeker onOpen={onUniverse} />
-        <button type="button" className="hero__portal" onClick={onUniverse} onPointerEnter={onPreload} onFocus={onPreload} onTouchStart={onPreload}>
+        <button type="button" ref={portal} className="hero__portal" onClick={onUniverse} onPointerEnter={onPreload} onFocus={onPreload} onTouchStart={onPreload}>
           <PixelGalaxy />
           <span className="hero__legend" aria-hidden="true">
             <span><i className="hero__swatch hero__swatch--pro" />Professional world</span>
@@ -47,6 +50,7 @@ export default function Hero({ onUniverse, onPreload }) {
           <span className="hero__portal-cta">Explore my universe</span>
           {!reduce && <BorderBeam size={90} duration={9} colorFrom="#FF8BD8" colorTo="#9B5CFF" borderWidth={1.5} />}
         </button>
+        <CardPointer target={portal} />
       </BlurFade>
     </section>
   );

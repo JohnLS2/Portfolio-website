@@ -108,6 +108,21 @@
   box-shadow: var(--shadow); transition: border-color 0.25s ease;
 }
 .hero__portal:hover { border-color: #B996FF; }
+/* Animated hand (CardPointer.jsx): the real pointer hides inside the card and a drawn hand follows the mouse.
+   Resting for a moment starts the tap: the hand presses like a click and a ring ripples from the fingertip. */
+body:has(> .card-pointer) .hero__portal, body:has(> .card-pointer) .hero__portal * { cursor: none; }
+.card-pointer { position: fixed; left: 0; top: 0; z-index: 9999; width: 60px; height: 60px; pointer-events: none; opacity: 0; will-change: transform; }
+.card-pointer[data-shown] { opacity: 1; }
+.card-pointer img { position: relative; display: block; width: 60px; height: 60px; transform-origin: 25px 10px; transition: transform 0.1s ease; }
+.card-pointer[data-down] img { transform: translateY(5px) scale(0.78); }
+.card-pointer__ring {
+  position: absolute; left: 25px; top: 10px; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  border: 3px solid #F1E9FF; box-shadow: 0 0 0 1.5px rgba(91, 44, 180, 0.9), 0 0 14px 2px rgba(169, 124, 255, 0.95), inset 0 0 10px rgba(169, 124, 255, 0.7); opacity: 0;
+}
+.card-pointer[data-resting] img { animation: card-tap 1.5s ease-in-out infinite; }
+.card-pointer[data-resting] .card-pointer__ring { animation: card-tap-ring 1.5s ease-out infinite; }
+@keyframes card-tap { 0%, 8%, 36%, 100% { transform: none; } 18% { transform: translateY(5px) scale(0.78); } }
+@keyframes card-tap-ring { 0%, 16% { opacity: 0; transform: scale(0.3); } 20% { opacity: 1; transform: scale(0.5); } 45% { opacity: 0.85; } 68%, 100% { opacity: 0; transform: scale(2.3); } }
 .pixel-galaxy { width: 100%; height: auto; aspect-ratio: 128 / 80; image-rendering: pixelated; image-rendering: crisp-edges; transition: transform 0.5s ease; }
 .hero__portal:hover .pixel-galaxy { transform: scale(1.03); }
 .hero__legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; font-weight: 600; color: #B5ABD0; }
