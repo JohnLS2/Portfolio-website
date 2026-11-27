@@ -241,7 +241,13 @@ export const certificates = [
 // Journey entries marked quest: true appear in its Quest log.
 export const creative = {
   intro: 'Hey, welcome to my room! Click around to see my art, my favorites and what I’m up to.',
-  gallery: [], // drawings, paintings and design pieces: { image, title, kind }, e.g. { image: `${base}creative/piece-1.jpg`, title: 'Untitled', kind: 'Watercolor, 2024' }
+  // From John's photos (2026-11-28), straightened and cleaned up; school title blocks cropped out.
+  // Titles are descriptive placeholders until John names them. frame: which wall frame in the pixel room.
+  gallery: [
+    { image: `${base}creative/painting-gold-and-black.jpg`, title: 'Gold and black', kind: 'Painting on canvas', frame: 3 },
+    { image: `${base}creative/art-history-plate.jpg`, title: 'Art history plate', kind: 'Ink and pencil, 2026', frame: 1 },
+    { image: `${base}creative/ink-studies.jpg`, title: 'Ink studies', kind: 'Pen and ink', frame: 2 },
+  ],
   // Things I'm into: John to fill in. { type: 'Game' | 'Music' | 'Show', name, why }
   // From John (2026-11-28). Add a why: '...' to any item to show a one-liner under it.
   interests: [

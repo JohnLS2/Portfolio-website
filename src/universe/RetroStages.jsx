@@ -34,7 +34,7 @@ export function CoinHud() {
 
 export function Gallery() {
   const pieces = creative.gallery;
-  const empty = Math.max(0, 6 - pieces.length);
+  const empty = Math.max(0, 3 - pieces.length); // a few "coming soon" slots only while the wall is bare
   return (
     <>
       <h2 className="r-title" id="s-title">Gallery</h2>
@@ -43,7 +43,8 @@ export function Gallery() {
         {pieces.map((p) => (
           <li key={p.title} className="r-slot">
             <ZoomImage src={p.image} alt={p.title} title={p.title} className="r-slot__media" />
-            <span>{p.kind || p.title}</span>
+            <span className="r-slot__title">{p.title}</span>
+            {p.kind && <span className="r-slot__kind">{p.kind}</span>}
           </li>
         ))}
         {Array.from({ length: empty }, (_, i) => (

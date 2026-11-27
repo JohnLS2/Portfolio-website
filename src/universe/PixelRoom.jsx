@@ -14,7 +14,7 @@ const R = ({ x, y, w, h, c, ...rest }) => <rect x={x} y={y} width={w} height={h}
 // What each clickable object opens, and where its name tag sits (in grid units).
 const OBJECTS = [
 // box: the clickable area [x, y, width, height].
-  { key: 'gallery', label: 'Gallery', hint: 'My art', at: [62, 22], box: [20, 20, 86, 62], Body: Gallery },
+  { key: 'gallery', label: 'Gallery', hint: 'My art', at: [62, 22], box: [20, 20, 86, 66], Body: Gallery },
   { key: 'faves', label: 'Things I’m into', hint: 'Faves', at: [147, 30], box: [120, 32, 54, 94], Body: Interests },
   { key: 'now', label: 'Now', hint: 'Now', at: [228, 63], box: [206, 64, 44, 33], Body: Now },
   { key: 'quests', label: 'Quest log', hint: 'Quest log', at: [266, 87], box: [253, 85, 26, 13], Body: Quests },
@@ -42,6 +42,9 @@ function Painting({ x, y, w, h, piece, scene }) {
     </g>
   );
 }
+
+// The piece John chose for a wall frame (its frame number), or the next unplaced one.
+const inFrame = (pieces, n) => pieces.find((p) => p.frame === n) || pieces.filter((p) => !p.frame)[n - 1];
 
 function Art({ pieces, bonus }) {
   const spines = ['#F28C28', '#F28C28', '#1E1E2A', '#1E1E2A', '#E9E9F2', '#E9E9F2', '#3DB36B', '#3DB36B', '#FF5D8F', '#4F5BD6'];
@@ -102,9 +105,9 @@ function Art({ pieces, bonus }) {
 
       {/* Paintings (Gallery). */}
       <g data-obj="gallery">
-        <Painting x={22} y={26} w={44} h={34} piece={pieces[0]} scene={['#FF8BD8', '#4F3BA3', '#FFD23F', '#2A1F5C']} />
-        <Painting x={72} y={30} w={30} h={24} piece={pieces[1]} scene={['#7FB8FF', '#3EA24A', '#FFF6E0', '#2F6B3A']} />
-        <Painting x={42} y={64} w={20} h={16} piece={pieces[2]} scene={['#FFD23F', '#FF5D8F', '#FFF6E0', '#B5653A']} />
+        <Painting x={22} y={26} w={44} h={34} piece={inFrame(pieces, 1)} scene={['#FF8BD8', '#4F3BA3', '#FFD23F', '#2A1F5C']} />
+        <Painting x={72} y={30} w={30} h={24} piece={inFrame(pieces, 2)} scene={['#7FB8FF', '#3EA24A', '#FFF6E0', '#2F6B3A']} />
+        <Painting x={45} y={63} w={16} h={22} piece={inFrame(pieces, 3)} scene={['#FFD23F', '#FF5D8F', '#FFF6E0', '#B5653A']} />
         <R x={20} y={20} w={86} h={62} c="transparent" />
       </g>
 
