@@ -44,7 +44,7 @@ export default function Hero({ onUniverse, onPreload }) {
             <span><i className="hero__swatch hero__swatch--pro" />Professional world</span>
             <span><i className="hero__swatch hero__swatch--fun" />Creative world</span>
           </span>
-          <span className="hero__portal-cta">Explore my universe <small>3D, early preview</small></span>
+          <span className="hero__portal-cta">Explore my universe</span>
           {!reduce && <BorderBeam size={90} duration={9} colorFrom="#FF8BD8" colorTo="#9B5CFF" borderWidth={1.5} />}
         </button>
       </BlurFade>
