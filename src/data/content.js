@@ -222,6 +222,8 @@ export const journey = [
   { when: 'May 2026', title: 'Started Job ACcess', detail: 'Began building the job seeker app, solo, as our capstone project.' },
   { when: 'Sep 2026', title: 'Employer portal and admin dashboard', detail: 'Grew Job ACcess into a three-app system on one backend.' },
   { when: 'Dec 16, 2026', title: 'Defended capstone final defense', detail: null },
+  { when: 'Jan 2027', title: 'OJT, 500 hours', detail: 'Starting my on-the-job training in January, with 500 hours to complete. Open to on-site or remote placements.' },
+  { when: 'June 2027', title: 'Expected graduation', detail: 'BS Computer Science, City College of Angeles.' },
 ];
 
 // From John's certificate PDFs (2026-11-26), newest first. Images in public/certificates/.
