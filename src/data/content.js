@@ -217,13 +217,10 @@ export const journey = [
   // Confirmed 2026-11-25: the management system and the promo site are one project.
   { when: '2023', title: 'First client: Sweat Hard Fitness Gym', detail: 'Built a system for a local gym to manage member records, memberships, payments and attendance, so staff no longer needed logbooks.' },
   { when: 'Nov 2023 to Feb 2025', title: 'Technical support representative, UAS', detail: 'Hybrid role at Universal Access System & Solution in Angeles City. Helped Converge fiber subscribers fix connection, speed and modem problems, documented each case and escalated the rest for technician visits.' },
-  { when: '2025', title: 'Data analytics course, 7-Analytics', detail: null },
   { when: '2026 to now', title: 'Freelance graphic designer', detail: 'Social media graphics, posters, logos and branding for clients, made in Photoshop, Canva and Figma.' },
   { when: 'May 2026', title: 'Started Job ACcess', detail: 'Began building the job seeker app, solo, as our capstone project.' },
   { when: 'Sep 2026', title: 'Employer portal and admin dashboard', detail: 'Grew Job ACcess into a three-app system on one backend.' },
-  { when: 'Dec 11, 2026', title: 'Capstone final defense', detail: null },
-  { when: 'Jan 2027', title: 'OJT, 500 hours', detail: 'Open to on-site or remote placements where I can design and build real products.' },
-  { when: 'June 2027', title: 'BS Computer Science, City College of Angeles', detail: 'Expected graduation. Coursework includes Human-Computer Interaction, Software Engineering, Information Management, and Data Structures and Algorithms.' },
+  { when: 'Dec 16, 2026', title: 'Defended capstone final defense', detail: null },
 ];
 
 // From John's certificate PDFs (2026-11-26), newest first. Images in public/certificates/.
