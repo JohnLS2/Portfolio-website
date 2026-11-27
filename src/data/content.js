@@ -13,9 +13,9 @@ export const profile = {
   location: 'Angeles City, Pampanga',
   timeZone: 'Asia/Manila',
   photo: `${base}photo.jpg`, // John's own purple-lit portrait (2026-11-27)
-  // Local-only peeker image: public/peeker.png is git-ignored and only used by the dev server,
-  // so published builds always show the original ghost.
-  peekerImage: import.meta.env.DEV ? `${base}peeker.png` : null,
+  // John's own art (2026-11-28): peeks over the galaxy card on hover, locally and on the live site.
+  // Set to null to show nothing there.
+  peekerImage: `${base}my-companion.png`,
   showPhoto: true, // trial: John deciding whether to keep the photo at all
   // John's résumé with the phone number removed (approved 2026-11-26). Source: Downloads/John_Salas_Resume.pdf.
   resumeUrl: `${base}John-Salas-Resume.pdf`,

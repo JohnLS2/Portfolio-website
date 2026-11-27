@@ -481,41 +481,13 @@ html.universe-open { overflow: hidden; }
 
 
 
-/* ---------- The void ghost peeking over the galaxy card ---------- */
+/* ---------- John's companion peeking over the galaxy card ---------- */
 .hero__portal-wrap { position: relative; isolation: isolate; }
 .hero__portal-wrap .hero__portal { z-index: 1; }
-.peeker { position: absolute; top: 0; right: 34px; width: 112px; height: 0; pointer-events: none; }
-/* The body sits behind the card and rises from behind its top edge. */
-.peeker__body {
-  position: absolute; left: 0; bottom: -4px; width: 112px; z-index: 0;
-  transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1);
-  filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.55));
-}
-/* Hands are drawn in front of the card, over its edge. */
-.peeker__hands {
-  position: absolute; left: -4px; top: -10px; width: 120px; z-index: 2;
-  opacity: 0; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.3s ease;
-}
-.hero__portal-wrap:hover .peeker__body, .hero__portal-wrap:focus-within .peeker__body { transform: translateY(0); }
-.hero__portal-wrap:hover .peeker__hands, .hero__portal-wrap:focus-within .peeker__hands { opacity: 1; transform: none; transition-delay: 0.18s; }
-.peeker__star { transform-origin: 71px 9px; }
-.hero__portal-wrap:hover .peeker__star { animation: peeker-twinkle 1.6s ease-in-out infinite; }
-.hero__portal-wrap:hover .peeker__eyes { animation: peeker-blink 3.2s steps(1) 0.8s infinite; transform-origin: 60px 64px; }
-.peeker__shades { transform: translateY(-60px) rotate(-14deg); opacity: 0; transform-origin: 60px 60px; transition: transform 0.35s cubic-bezier(0.34, 1.5, 0.5, 1), opacity 0.15s ease; }
-.hero__portal-wrap:hover .peeker__shades, .hero__portal-wrap:focus-within .peeker__shades { transform: translateY(-27px) scale(0.86) rotate(-4deg); opacity: 1; transition-delay: 0.42s; }
-.peeker__eyes { filter: drop-shadow(0 0 3px rgba(255, 61, 110, 0.9)); }
-@keyframes peeker-twinkle { 50% { transform: scale(0.7) rotate(45deg); } }
-@keyframes peeker-blink { 0%, 92%, 100% { transform: none; } 94%, 98% { transform: scaleY(0.12); } }
-@media (prefers-reduced-motion: reduce) {
-  .peeker__body, .peeker__hands { transition: opacity 0.2s ease; }
-  .hero__portal-wrap:hover .peeker__star, .hero__portal-wrap:hover .peeker__eyes { animation: none; }
-}
-/* Touch screens have no hover: the ghost stays hidden there. */
-@media (hover: none) { .peeker { display: none; } }
-
-/* Peeker using a supplied image: clipped at the card's edge so it hides fully until hover. */
-.peeker--image { width: 170px; right: 24px; }
-/* The glow goes on the clipping box, so it's drawn around the visible character instead of being cut off. */
+/* Size and position: change the 170px widths (and the 162px clip height) to resize it. */
+.peeker { position: absolute; top: 0; right: 24px; width: 170px; height: 0; pointer-events: none; }
+/* Clipped at the card's edge so it hides fully until hover. The glow goes on the clipping box,
+   so it's drawn around the visible character instead of being cut off. */
 .peeker__clip { position: absolute; left: 0; bottom: -8px; width: 170px; height: 162px; overflow: hidden; z-index: 2; filter: drop-shadow(0 0 14px rgba(155, 92, 255, 0.75)); }
 .peeker__clip img {
   position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform: translateY(105%); opacity: 0;
@@ -523,6 +495,8 @@ html.universe-open { overflow: hidden; }
 }
 .hero__portal-wrap:hover .peeker__clip img, .hero__portal-wrap:focus-within .peeker__clip img { transform: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .peeker__clip img { transition: transform 0.2s ease; } }
+/* Touch screens have no hover: it stays hidden there. */
+@media (hover: none) { .peeker { display: none; } }
 
 
 /* Name tags are always shown; a thin leader line drops from each tag to its world. */
