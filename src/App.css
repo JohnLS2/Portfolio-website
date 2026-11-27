@@ -541,7 +541,7 @@ html.universe-open { overflow: hidden; }
 .universe__dim[data-on='true'] { opacity: 1; }
 
 /* ---------- On the professional world (always dark): slides beside the planet ---------- */
-.universe[data-view="pro"] .world-pin { display: none; }
+.universe:not([data-view="space"]) .world-pin { display: none; }
 /* ---------- Professional world as slides (layout ideas from a Canva space deck) ---------- */
 .lightbox__backdrop, .lightbox { z-index: 80; }
 .slides { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #ECE8F6; }
@@ -656,3 +656,102 @@ html.universe-open { overflow: hidden; }
   .slides__next { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
+
+/* ---------- Creative world: retro game slides (same frame as the professional deck) ---------- */
+.retro { --r-bg: #1C1030; --r-ink: #FFF6E0; --r-yellow: #FFD23F; --r-pink: #FF5D8F; --r-green: #7AE582; --r-edge: #000000; --r-pixel: "Press Start 2P", "Courier New", monospace; }
+.retro::before { background: linear-gradient(90deg, rgba(10, 4, 20, 0.85) 0%, rgba(10, 4, 20, 0.6) 40%, transparent 64%); }
+/* Faint CRT scanlines over the slide column. */
+.retro .slides__panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+}
+.retro .slides__tabs { border-radius: 0; padding: 4px; gap: 4px; background: var(--r-bg); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px var(--r-ink), 0 0 0 9px var(--r-edge); top: 82px; }
+.retro .slides__tab { border-radius: 0; padding: 9px 12px; font: 9px/1 var(--r-pixel); letter-spacing: 0; color: var(--r-ink); }
+.retro .slides__tab:hover { color: var(--r-yellow); }
+.retro .slides__tab[aria-selected="true"] { background: var(--r-yellow); color: var(--r-edge); }
+.retro .slides__tab:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 2px; }
+.retro .slides__panel { top: 146px; }
+.retro .slide { gap: 18px; }
+
+.r-eyebrow { font: 9px/1.6 var(--r-pixel); color: var(--r-green); }
+.r-title { font: clamp(1.3rem, 2.5vw, 2.1rem)/1.35 var(--r-pixel); text-transform: uppercase; color: var(--r-yellow); text-shadow: 3px 3px 0 var(--r-pink), 6px 6px 0 var(--r-edge); margin: 4px 0 6px; }
+.r-label { font: 9px/1.6 var(--r-pixel); color: var(--r-pink); margin-bottom: -6px; }
+.r-text, .r-note { font-size: 15px; color: #E6DCC8; line-height: 1.6; max-width: 34rem; }
+.r-note { font: 9px/1.8 var(--r-pixel); color: var(--r-green); }
+/* Game dialog box with a stepped pixel border. */
+.r-dialog {
+  margin: 9px; padding: 16px 18px; background: var(--r-bg); color: var(--r-ink); font-size: 15px; line-height: 1.65; max-width: 32rem;
+  box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px var(--r-ink), 0 0 0 9px var(--r-edge);
+}
+.r-cursor { color: var(--r-yellow); animation: blink 0.9s steps(1) infinite; }
+
+/* Stage select menu with a blinking ▶. */
+.r-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.r-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 8px; text-align: left; cursor: pointer; background: none; border: 0; font: 13px/1.4 var(--r-pixel); color: var(--r-ink); }
+.r-menu__arrow { color: var(--r-yellow); opacity: 0; font-size: 11px; }
+.r-menu button:hover, .r-menu button:focus-visible { color: var(--r-yellow); background: rgba(255, 210, 63, 0.08); outline: none; }
+.r-menu button:hover .r-menu__arrow, .r-menu button:focus-visible .r-menu__arrow { opacity: 1; animation: blink 0.9s steps(1) infinite; }
+
+/* Framed slots (gallery pieces and video screens). */
+.r-grid { list-style: none; margin: 6px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+.r-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.r-slot { display: grid; gap: 10px; font: 8px/1.6 var(--r-pixel); color: var(--r-ink); }
+.r-slot__media {
+  display: grid; place-items: center; width: 100%; aspect-ratio: 1; overflow: hidden; background: #120A20; border: 0; padding: 0;
+  box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px #5B3F86;
+}
+.r-slot__media img, .r-slot__media video { width: 100%; height: 100%; object-fit: cover; image-rendering: auto; }
+.r-grid--two .r-slot__media { aspect-ratio: 16 / 10; }
+.r-slot--empty .r-slot__media b { font: 22px/1 var(--r-pixel); color: var(--r-yellow); text-shadow: 3px 3px 0 var(--r-edge); animation: r-bob 1.6s steps(4) infinite; }
+.r-slot--empty > span:last-child { color: #A99BC4; }
+.r-slot__media--screen { background: repeating-linear-gradient(0deg, #1A1030 0 2px, #241540 2px 4px); }
+.r-slot__media--screen b { font-size: 9px !important; color: var(--r-green) !important; animation: blink 1.2s steps(1) infinite !important; }
+@keyframes r-bob { 50% { transform: translateY(-4px); } }
+
+/* Inventory of tools. */
+.r-items { list-style: none; margin: 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 14px 12px; }
+.r-item { display: grid; justify-items: center; gap: 8px; text-align: center; font-size: 12.5px; color: var(--r-ink); }
+.r-item__box { display: grid; place-items: center; width: 52px; height: 52px; background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
+.r-item__box b { font: 10px/1 var(--r-pixel); color: var(--r-yellow); }
+
+/* Quest log. */
+.r-quests { list-style: none; margin: 6px; padding: 0; display: grid; gap: 20px; }
+.r-quest { padding: 14px 16px; background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; display: grid; gap: 6px; }
+.r-quest__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; font: 10px/1.6 var(--r-pixel); color: var(--r-ink); }
+.r-quest__head b { font-weight: 400; color: var(--r-green); }
+.r-quest__head b[data-active] { color: var(--r-yellow); animation: blink 1.4s steps(1) infinite; }
+.r-quest__when { font: 8px/1.6 var(--r-pixel); color: var(--r-pink); }
+.r-quest__detail { font-size: 14px; color: #E6DCC8; }
+
+/* Save point. */
+.r-email a { font: clamp(10px, 1.2vw, 14px)/1.6 var(--r-pixel); color: var(--r-ink); text-underline-offset: 6px; word-break: break-all; }
+.r-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px; }
+.r-btn {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; cursor: pointer; text-decoration: none; border: 0;
+  font: 10px/1 var(--r-pixel); background: var(--r-yellow); color: var(--r-edge);
+  box-shadow: 0 0 0 3px var(--r-edge), 5px 5px 0 3px var(--r-edge);
+}
+.r-btn:hover { background: var(--r-ink); }
+.r-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 3px var(--r-edge), 2px 2px 0 3px var(--r-edge); }
+.r-btn--ghost { background: var(--r-bg); color: var(--r-ink); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px var(--r-ink); }
+.r-btn--ghost:hover { background: #2A1A45; }
+.r-btn:focus-visible, .r-menu button:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 4px; }
+
+/* Shared deck controls, retro skin. */
+.retro .slides__arrow { border-radius: 0; background: var(--r-yellow); color: var(--r-edge); box-shadow: 0 0 0 3px var(--r-edge), 4px 4px 0 3px var(--r-edge); }
+.retro .slides__count { font: 9px/1 var(--r-pixel); color: var(--r-ink); }
+.retro .slides__next { border-radius: 0; font: 9px/1 var(--r-pixel); letter-spacing: 0; background: var(--r-bg); color: var(--r-ink); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px var(--r-ink); }
+.retro .slides__next:hover { color: var(--r-yellow); }
+.retro .slides__foot { border-top: 3px dotted rgba(255, 246, 224, 0.35); }
+.retro .slides__foot a { font: 8px/1.6 var(--r-pixel); letter-spacing: 0; color: var(--r-ink); }
+.retro .slides__foot a:hover { color: var(--r-yellow); }
+.retro .slides__foot span { background: none; }
+
+@media (max-aspect-ratio: 11/10) {
+  .retro .slides__tabs { top: 70px; }
+  .retro .slides__panel { top: 40dvh; border-radius: 0; background: rgba(20, 10, 36, 0.92); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px #5B3F86; left: 22px; right: 22px; }
+  .r-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-cursor, .r-menu__arrow, .r-slot--empty .r-slot__media b, .r-slot__media--screen b, .r-quest__head b[data-active] { animation: none !important; }
+}

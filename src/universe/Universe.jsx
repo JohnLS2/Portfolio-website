@@ -2,18 +2,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Stars } from '@react-three/drei';
-import { toast } from 'sonner';
 import * as THREE from 'three';
 import Galaxy from './Galaxy';
 import Worlds from './Worlds';
 import { SlideRings } from './ProWorld';
-import PlanetSlides from './Slides';
+import ProSlides from './Slides';
+import RetroSlides from './RetroSlides';
 import { WORLDS } from './worlds-data';
 
 // The 3D universe. Loaded only when someone heads for it, so the simple page stays light.
 // stage 'arrive': thrown out of the singularity, camera blasts backwards into the galaxy.
 // stage 'leave':  camera dives back into the black hole until the screen is black, then onLeft().
-// view 'space': choose a world. view 'pro': the professional world, shown as slides beside the planet.
+// view 'space': choose a world. 'pro' and 'fun': a world, shown as slides beside its planet (retro for 'fun').
 
 const ARRIVE = 2.3, LEAVE = 1.35;            // seconds
 
@@ -130,12 +130,13 @@ function CamRig({ view, slide, worldPos, reduce, onReturned }) {
       at = w.clone();
       // Side-on, so the black hole stays out of frame; each slide turns the planet a little.
       const out = w.clone().setY(0).normalize().applyAxisAngle(UP, 1.25 + slide * 0.26);
-      pos = w.clone().add(out.multiplyScalar(aspect < 0.8 ? 8.5 : 5.8)).add(new V(0, 1.1, 0));
+      const far = view === 'fun' ? (aspect < 0.8 ? 1.75 : 1.35) : 1; // the voxel world (trees, clouds) is bigger, so step further back
+      pos = w.clone().add(out.multiplyScalar((aspect < 0.8 ? 8.5 : 5.8) * far)).add(new V(0, 1.1 * far, 0));
       const right = new V().crossVectors(at.clone().sub(pos), UP).normalize();
       if (!reduce) pos.add(right.clone().multiplyScalar(pointer.x * 0.25)).add(new V(0, pointer.y * 0.2, 0));
       // Wide: slide the view left so the planet sits on the right. Narrow: look lower so it sits at the top.
-      if (aspect >= 1.1) { const shift = right.multiplyScalar(-2.6); pos.add(shift); at.add(shift); }
-      else at.add(new V(0, -2.6, 0));
+      if (aspect >= 1.1) { const shift = right.multiplyScalar(-2.6 * far); pos.add(shift); at.add(shift); }
+      else at.add(new V(0, view === 'fun' ? -3.5 : -2.6, 0));
     } else {
       const az = Math.atan2(camera.position.x, camera.position.z);
       const h = homeFor(aspect);
@@ -188,7 +189,7 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
   const [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState(null);       // world under the cursor (space view)
   const [touring, setTouring] = useState(false);
-  const [view, setView] = useState('space');          // 'space' | 'pro'
+  const [view, setView] = useState('space');          // 'space' | 'pro' | 'fun'
   const [returning, setReturning] = useState(false);  // flying from a world back to the overview
   const [slide, setSlide] = useState(0);              // current slide on the professional world
   const flashRef = useRef(null), veilRef = useRef(null), backRef = useRef(null), dimRef = useRef(null);
@@ -216,8 +217,7 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
   });
 
   const select = (key) => {
-    if (key === 'pro') { setHovered(null); setTouring(false); setReturning(false); setView('pro'); return; }
-    toast('The creative world is still being built. Try the professional one.', { id: 'world' });
+    setHovered(null); setTouring(false); setReturning(false); setSlide(0); setView(key);
   };
   const arrived = () => { setReady(true); setTouring(true); };
   const onWorld = view !== 'space';
@@ -301,7 +301,8 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
         )}
       </div>
 
-      {view === 'pro' && <PlanetSlides index={slide} onIndex={setSlide} />}
+      {view === 'pro' && <ProSlides index={slide} onIndex={setSlide} />}
+      {view === 'fun' && <RetroSlides index={slide} onIndex={setSlide} />}
     </div>
   );
 }

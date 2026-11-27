@@ -1,20 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { certificates, constellations, jobAccess, journey, otherWork, profile } from '../data/content';
 import ZoomImage from '../components/ZoomImage';
 import ZoomVideo from '../components/ZoomVideo';
+import DeckShell from './DeckShell';
 
 // The professional world as a slide deck (layout ideas from a Canva space deck: pill tabs,
 // huge thin titles, fact lines with rules, framed tiles, prev/next arrows, a footer line).
 // The 3D planet sits on the right; the slides sit on the left. Content comes from content.js.
 
-const SLIDES = [
-  { key: 'overview', tab: 'Overview' },
-  { key: 'work', tab: 'Job ACcess' },
-  { key: 'more', tab: 'More work' },
-  { key: 'stack', tab: 'Stack' },
-  { key: 'journey', tab: 'Journey' },
-  { key: 'contact', tab: 'Contact' },
-];
 
 // A row with a label on the left, a value on the right and a rule beneath (the deck's fact lines).
 function Row({ label, value, onClick }) {
@@ -30,7 +23,7 @@ function Overview({ go }) {
       <h2 className="s-title" id="s-title">My professional side</h2>
       <p className="s-sub">{profile.title}</p>
       <ul className="s-rows s-rows--menu">
-        {SLIDES.slice(1).map((s, i) => <Row key={s.key} label={s.tab} onClick={() => go(i + 1)} />)}
+        {DECK.slice(1).map((s, i) => <Row key={s.key} label={s.tab} onClick={() => go(i + 1)} />)}
       </ul>
       <p className="s-italic">{profile.status}</p>
     </>
@@ -140,75 +133,15 @@ function Contact() {
   );
 }
 
-const BODIES = { overview: Overview, work: Work, more: More, stack: Stack, journey: Journey, contact: Contact };
-const Arrow = ({ flip }) => (
-  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
-    <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
+const DECK = [
+  { key: 'overview', tab: 'Overview', Body: Overview },
+  { key: 'work', tab: 'Job ACcess', Body: Work },
+  { key: 'more', tab: 'More work', Body: More },
+  { key: 'stack', tab: 'Stack', Body: Stack },
+  { key: 'journey', tab: 'Journey', Body: Journey },
+  { key: 'contact', tab: 'Contact', Body: Contact },
+];
 
-export default function PlanetSlides({ index, onIndex }) {
-  const s = SLIDES[index];
-  const Body = BODIES[s.key];
-  const tabRefs = useRef([]);
-  const scroller = useRef(null);
-  const first = useRef(true);
-  const go = (i) => onIndex(Math.max(0, Math.min(SLIDES.length - 1, i)));
-
-  // Each new slide starts at its top. Focus the active tab on arrival so keyboard users land in the deck.
-  useEffect(() => {
-    scroller.current?.scrollTo(0, 0);
-    if (first.current) { first.current = false; tabRefs.current[index]?.focus({ preventScroll: true }); }
-  }, [index]);
-
-  // Arrow keys move between tabs (standard tab-list behaviour).
-  const onTabKey = (e) => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-    if (!d) return;
-    e.preventDefault(); e.stopPropagation();
-    const n = (index + d + SLIDES.length) % SLIDES.length;
-    onIndex(n); tabRefs.current[n]?.focus();
-  };
-
-  return (
-    <div className="slides">
-      <div className="slides__tabs" role="tablist" aria-label="Professional world sections" onKeyDown={onTabKey}>
-        {SLIDES.map((t, i) => (
-          <button
-            key={t.key}
-            ref={(el) => { tabRefs.current[i] = el; }}
-            type="button"
-            role="tab"
-            id={`s-tab-${t.key}`}
-            aria-selected={i === index}
-            aria-controls="s-panel"
-            tabIndex={i === index ? 0 : -1}
-            className="slides__tab"
-            onClick={() => onIndex(i)}
-          >
-            {t.tab}
-          </button>
-        ))}
-      </div>
-
-      <section className="slides__panel" id="s-panel" role="tabpanel" aria-labelledby={`s-tab-${s.key}`}>
-        <div className="slides__scroll" ref={scroller}>
-          <article key={s.key} className={`slide slide--${s.key}`}><Body go={go} /></article>
-        </div>
-        <div className="slides__nav">
-          <button type="button" className="slides__arrow" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide"><Arrow flip /></button>
-          <span className="slides__count" aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(SLIDES.length).padStart(2, '0')}</span>
-          <button type="button" className="slides__arrow" onClick={() => go(index + 1)} disabled={index === SLIDES.length - 1} aria-label="Next slide"><Arrow /></button>
-          {index < SLIDES.length - 1 && (
-            <button type="button" className="slides__next" onClick={() => go(index + 1)}>Next: {SLIDES[index + 1].tab}</button>
-          )}
-        </div>
-        <p className="slides__foot">
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <span aria-hidden="true" />
-          {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noopener">View résumé</a>}
-        </p>
-      </section>
-    </div>
-  );
+export default function ProSlides({ index, onIndex }) {
+  return <DeckShell deck={DECK} index={index} onIndex={onIndex} label="Professional world sections" />;
 }

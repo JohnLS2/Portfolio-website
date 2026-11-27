@@ -211,14 +211,14 @@ export const constellations = [
 
 // Oldest first. `when` is shown as written.
 export const journey = [
-  { when: 'May 2021', title: 'First line of code', detail: null },
+  { when: 'May 2021', title: 'First line of code', detail: null, quest: true },
   // Graduation year: ask John.
   { when: null, title: 'Angeles City Science High School', detail: 'Senior high school. Graduated with High Honors, GWA 95.' },
   { when: '2022', title: 'First year at City College of Angeles', detail: 'Started my BS in Computer Science.' },
   // Confirmed 2026-11-25: the management system and the promo site are one project.
-  { when: '2023', title: 'First client: Sweat Hard Fitness Gym', detail: 'Built a system for a local gym to manage member records, memberships, payments and attendance, so staff no longer needed logbooks.' },
+  { when: '2023', title: 'First client: Sweat Hard Fitness Gym', detail: 'Built a system for a local gym to manage member records, memberships, payments and attendance, so staff no longer needed logbooks.', quest: true },
   { when: 'Nov 2023 to Feb 2025', title: 'Technical support representative, UAS', detail: 'Hybrid role at Universal Access System & Solution in Angeles City. Helped Converge fiber subscribers fix connection, speed and modem problems, documented each case and escalated the rest for technician visits.' },
-  { when: '2026 to now', title: 'Freelance graphic designer', detail: 'Social media graphics, posters, logos and branding for clients, made in Photoshop, Canva and Figma.' },
+  { when: '2026 to now', title: 'Freelance graphic designer', detail: 'Social media graphics, posters, logos and branding for clients, made in Photoshop, Canva and Figma.', quest: true },
   { when: 'May 2026', title: 'Started Job ACcess', detail: 'Began building the job seeker app, solo, as our capstone project.' },
   { when: 'Sep 2026', title: 'Employer portal and admin dashboard', detail: 'Grew Job ACcess into a three-app system on one backend.' },
   { when: 'Dec 16, 2026', title: 'Defended capstone final defense', detail: null },
@@ -235,3 +235,12 @@ export const certificates = [
   { title: 'CCNA: Enterprise Networking, Security, and Automation', issuer: 'Cisco Networking Academy', date: 'Jun 2026', image: `${base}certificates/cert-ccna-ensa.jpg` },
   { title: 'CCNA: Switching, Routing, and Wireless Essentials', issuer: 'Cisco Networking Academy', date: 'Feb 2026', image: `${base}certificates/cert-ccna-srwe.jpg` },
 ];
+
+// The creative world (the 8-bit planet in the 3D universe). Retro-styled slides.
+// gallery and videos are empty until John sends his pieces; empty slots show as "coming soon".
+// Journey entries marked quest: true appear in its Quest log.
+export const creative = {
+  intro: 'Graphic design, AI media and side experiments. Pick a stage.',
+  gallery: [], // { image, title, kind }, e.g. { image: `${base}creative/poster-1.jpg`, title: 'Event poster', kind: 'Poster' }
+  videos: [],  // { src, poster, title, tool } AI clips, e.g. made in Higgsfield or Google Flow
+};
