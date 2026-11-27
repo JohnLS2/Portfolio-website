@@ -16,7 +16,7 @@ const OBJECTS = [
   { key: 'gallery', label: 'Gallery', hint: 'My art', at: [62, 20], box: [20, 20, 86, 66], Body: Gallery },
   { key: 'faves', label: 'Things I’m into', hint: 'Faves', at: [147, 18], box: [120, 20, 54, 106], Body: Interests },
   { key: 'now', label: 'Now', hint: 'Now', at: [229, 61], box: [204, 62, 50, 34], Body: Now },
-  { key: 'quests', label: 'Quest log', hint: 'Quest log', at: [268, 87], box: [255, 85, 26, 13], Body: Quests },
+  { key: 'quests', label: 'Quest log', hint: 'Quest log', at: [264, 101], below: true, box: [255, 85, 26, 13], Body: Quests },
   { key: 'save', label: 'Save point', hint: 'Contact', at: [288, 84], box: [280, 83, 15, 15], Body: SavePoint },
   { key: 'bonus', label: 'Bonus', hint: 'Bonus!', at: [159, 16], box: [148, 16, 22, 20], Body: Bonus, locked: true },
 ];
@@ -96,7 +96,6 @@ export default function PixelRoom() {
     return () => window.removeEventListener('keydown', onKey, true);
   });
 
-  const hovered = objects.find((o) => o.key === hover);
   const pct = ([x, y]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
 
   return (
@@ -121,9 +120,11 @@ export default function PixelRoom() {
             />
           ))}
 
-          {hovered && <span className="room__tag" style={pct(hovered.at)} aria-hidden="true">▶ {hovered.hint}</span>}
+          {objects.map((o) => (
+            <span key={o.key} className="room__tag" data-active={hover === o.key || undefined} data-below={o.below || undefined} style={pct(o.at)} aria-hidden="true">{o.hint}</span>
+          ))}
           {greet && !active && (
-            <p className="room__bubble" style={pct([230, 80])}>
+            <p className="room__bubble" style={pct([214, 98])}>
               <Typed text={creative.intro} />
             </p>
           )}

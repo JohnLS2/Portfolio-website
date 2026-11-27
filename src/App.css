@@ -780,17 +780,27 @@ html.universe-open { overflow: hidden; }
 .room__hit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .room__hit:focus-visible { outline: 3px dashed #FFD23F; outline-offset: 2px; }
 
+/* Name tags: always shown so visitors know what to click; the hovered one lights up. */
 .room__tag {
-  position: absolute; z-index: 3; translate: -50% -120%; pointer-events: none; white-space: nowrap;
-  padding: 7px 9px; font: 10px/1 var(--r-pixel); color: var(--r-yellow); background: var(--r-bg);
-  box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px var(--r-ink), 0 0 0 7px var(--r-edge);
+  position: absolute; z-index: 3; translate: -50% calc(-100% - 10px); pointer-events: none; white-space: nowrap;
+  padding: 7px 9px; font: 10px/1 var(--r-pixel); color: var(--r-ink); background: rgba(28, 16, 48, 0.9);
+  box-shadow: 0 0 0 2px var(--r-edge), 0 0 0 4px #5B3F86;
+  transition: color 0.15s steps(2), background-color 0.15s steps(2), box-shadow 0.15s steps(2), scale 0.15s steps(2);
 }
+.room__tag::after { /* a small pixel pointer down to the object */
+  content: ""; position: absolute; left: 50%; top: 100%; width: 8px; height: 6px; translate: -50% 2px;
+  background: #5B3F86; clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.room__tag[data-below] { translate: -50% 10px; }
+.room__tag[data-below]::after { top: auto; bottom: 100%; translate: -50% -2px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.room__tag[data-active] { color: var(--r-edge); background: var(--r-yellow); box-shadow: 0 0 0 2px var(--r-edge), 0 0 0 4px var(--r-ink); scale: 1.12; }
+.room__tag[data-active]::after { background: var(--r-ink); }
 .room__bubble {
-  position: absolute; z-index: 3; translate: -88% -108%; width: max-content; max-width: min(300px, 70vw);
+  position: absolute; z-index: 3; translate: -100% -50%; width: max-content; max-width: min(260px, 60vw);
   padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #1C1030; background: #FFF6E0;
   box-shadow: 0 0 0 3px var(--r-edge), 5px 5px 0 3px var(--r-edge);
 }
-.room__bubble::after { content: ""; position: absolute; right: 18px; bottom: -11px; width: 10px; height: 10px; background: #FFF6E0; box-shadow: 3px 3px 0 0 var(--r-edge); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.room__bubble::after { content: ""; position: absolute; right: -11px; top: 50%; width: 10px; height: 10px; translate: 0 -50%; background: #FFF6E0; box-shadow: 3px 3px 0 0 var(--r-edge); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .room__bubble .r-cursor { color: #FF5D8F; }
 .room__coin { position: absolute; left: 30%; top: 70.5%; translate: -50% -50%; }
 
@@ -827,8 +837,9 @@ html.universe-open { overflow: hidden; }
     display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px;
   }
   .room__quick button { flex: none; padding: 9px 11px; cursor: pointer; border: 0; font: 9px/1 var(--r-pixel); background: var(--r-bg); color: var(--r-ink); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
-  .room__bubble { max-width: 220px; font-size: 13px; translate: -50% -112%; }
-  .room__bubble::after { right: calc(50% - 5px); }
+  /* Phones: the bubble sits above John (pointing down) so it never runs off the left edge. */
+  .room__bubble { max-width: 200px; font-size: 13px; translate: -30% calc(-100% - 66px); }
+  .room__bubble::after { right: auto; left: 30%; top: auto; bottom: -11px; translate: -50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
   .universe__sound-label { display: none; }
   .universe__back { white-space: nowrap; padding: 0 12px; font-size: 13px; }
 }

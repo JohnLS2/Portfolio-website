@@ -151,13 +151,24 @@ export function buildScene({ art = {}, bonus = false } = {}) {
   rect(111, 104, 3, 2, '#3E9A4A'); rect(111, 101, 2, 4, '#3E9A4A'); rect(118, 106, 3, 2, '#3E9A4A'); rect(119, 103, 2, 4, '#3E9A4A');
   shadow(108, 122, 18, 5, 0.4);
 
-  // ---- Rug with a neon border ----
-  rect(112, 152, 92, 20, '#22143E', { tex: 0.12 }); rect(108, 155, 100, 14, '#22143E', { tex: 0.12 });
-  rect(114, 154, 88, 1, '#FF4FD8', { emit: 0.8 }); rect(114, 169, 88, 1, '#FF4FD8', { emit: 0.8 });
-  rect(110, 157, 1, 10, '#FF4FD8', { emit: 0.8 }); rect(205, 157, 1, 10, '#FF4FD8', { emit: 0.8 });
-  rect(117, 156, 82, 1, P.cyan, { emit: 0.6 }); rect(117, 167, 82, 1, P.cyan, { emit: 0.6 });
-  rect(118, 159, 6, 1, P.cyan, { emit: 0.4 }); rect(124, 159, 1, 4, P.cyan, { emit: 0.4 });
-  rect(192, 164, 6, 1, P.cyan, { emit: 0.4 }); rect(191, 161, 1, 4, P.cyan, { emit: 0.4 });
+  // ---- Woven oval rug: rose, cream and plum bands, a diamond in the middle, fringe at both ends ----
+  {
+    const cx = 158, cy = 161, rx = 50, ry = 11;
+    const bands = ['#B8436F', '#E8D2B8', '#6A3D8C', '#E8D2B8', '#4E2C6E'];
+    for (let y = cy - ry; y <= cy + ry; y++) for (let x = cx - rx; x <= cx + rx; x++) {
+      const d = Math.hypot((x - cx) / rx, (y - cy) / ry);
+      if (d > 1) continue;
+      const band = d > 0.86 ? 0 : d > 0.78 ? 1 : d > 0.6 ? 2 : d > 0.53 ? 3 : 4;
+      rect(x, y, 1, 1, bands[band], { tex: 0.12 });
+    }
+    // Diamond motif and a few woven dots.
+    for (let k = 0; k <= 5; k++) { rect(cx - k, cy - 5 + k, 1, 1, '#E8D2B8'); rect(cx + k, cy - 5 + k, 1, 1, '#E8D2B8'); rect(cx - k, cy + 5 - k, 1, 1, '#E8D2B8'); rect(cx + k, cy + 5 - k, 1, 1, '#E8D2B8'); }
+    rect(cx - 1, cy - 1, 3, 3, '#B8436F');
+    for (const dx of [-24, -16, 16, 24]) rect(cx + dx, cy, 2, 1, '#E8D2B8');
+    // Fringe.
+    for (let y = cy - 6; y <= cy + 6; y += 2) { rect(cx - rx - 4, y, 4, 1, '#E8D2B8'); rect(cx + rx + 1, y, 4, 1, '#E8D2B8'); }
+    shadow(cx - rx - 4, cy - ry + 2, rx * 2 + 8, ry * 2 + 2, 0.25);
+  }
 
   // ---- Bookcase (Faves) ----
   const F = { id: IDS.faves };
@@ -230,7 +241,6 @@ const STATIC_LIGHTS = [
   { pos: [300, 77], col: hex('#FFA84D'), r: 56, k: 1.8 },   // desk lamp
   { pos: [246, 40], col: hex('#8C78FF'), r: 85, k: 0.7 },   // moonlight from the window
   { pos: [80, 40], col: hex('#C79BFF'), r: 95, k: 0.42 },    // soft violet fill from the string lights
-  { pos: [150, 165], col: hex('#FF6FDF'), r: 40, k: 0.3 },   // neon rug glow on the floor
   { pos: [165, 13], col: hex('#FFE2A8'), r: 26, k: 0.35 },  // fan light
 ];
 const MONITOR = { pos: [229, 79], col: hex('#3EE4FF'), r: 62, k: 1.6 };
