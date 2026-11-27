@@ -241,6 +241,6 @@ export const certificates = [
 // Journey entries marked quest: true appear in its Quest log.
 export const creative = {
   intro: 'Graphic design, AI media and side experiments. Pick a stage.',
-  gallery: [], // { image, title, kind }, e.g. { image: `${base}creative/poster-1.jpg`, title: 'Event poster', kind: 'Poster' }
+  gallery: [], // drawings, paintings and design pieces: { image, title, kind }, e.g. { image: `${base}creative/piece-1.jpg`, title: 'Untitled', kind: 'Watercolor, 2024' }
   videos: [],  // { src, poster, title, tool } AI clips, e.g. made in Higgsfield or Google Flow
 };

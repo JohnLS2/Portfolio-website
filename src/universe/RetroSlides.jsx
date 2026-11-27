@@ -62,7 +62,7 @@ function Gallery() {
   return (
     <>
       <h2 className="r-title" id="s-title">Gallery</h2>
-      <p className="r-text">Posters, logos and social media graphics from my freelance design work.</p>
+      <p className="r-text">Drawings, paintings and design pieces I’ve made.</p>
       <ul className="r-grid">
         {pieces.map((p) => (
           <li key={p.title} className="r-slot">
