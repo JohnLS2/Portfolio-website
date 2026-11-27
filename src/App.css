@@ -62,11 +62,13 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 @media (prefers-reduced-motion: reduce) { .tt-core, .tt-cut, .tt-rays { transition: none; } }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav__inner { flex-wrap: wrap; gap: 0 12px; padding-block: 10px 0; }
   .nav__actions { margin-left: auto; }
   .nav nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
-  .nav__links { gap: 20px; padding-block: 10px 12px; }
+  .nav__links { width: max-content; gap: 20px; padding-block: 10px 12px; padding-right: 28px; }
+  /* Six links don't fit a phone row: it swipes sideways, and the faded right edge shows there's more. */
+  .nav nav { mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent); }
 }
 
 /* ---------- Hero ---------- */
@@ -258,7 +260,6 @@
 .journey__when { font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .journey h3 { font: 700 1.05rem var(--f-body); }
 .journey p { color: var(--muted); margin-top: 2px; }
-.certs__title { font: 600 1.15rem var(--f-display); margin: 40px 0 14px; }
 .certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 12px; }
 .certs__card { height: 100%; display: grid; align-content: start; gap: 6px; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; }
 .certs__shot { display: block; width: 100%; margin-bottom: 8px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; }

@@ -9,6 +9,7 @@ const STOPS = [
   ['more-work', 'More work'],
   ['stack', 'Stack'],
   ['journey', 'Journey'],
+  ['certificates', 'Certificates'],
   ['contact', 'Contact'],
 ];
 const ANCHOR_OFFSET = 72; // matches .section scroll-margin-top, so a star lights up exactly when its link lands

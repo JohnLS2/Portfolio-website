@@ -8,6 +8,7 @@ const LINKS = [
   ['#work', 'Work'],
   ['#stack', 'Stack'],
   ['#journey', 'Journey'],
+  ['#certificates', 'Certificates'],
   ['#contact', 'Contact'],
 ];
 

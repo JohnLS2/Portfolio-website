@@ -9,6 +9,7 @@ import JobAccess from './components/JobAccess';
 import { MoreWork } from './components/MoreWork';
 import StackConstellations from './components/StackConstellations';
 import Journey from './components/Journey';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Coin from './components/Coin';
 import { profile } from './data/content';
@@ -46,6 +47,7 @@ export default function App() {
           <MoreWork />
           <StackConstellations />
           <Journey />
+          <Certificates />
           <Contact />
         </main>
         <footer className="footer wrap">

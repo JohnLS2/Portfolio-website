@@ -1,5 +1,4 @@
-import { journey, certificates } from '../data/content';
-import ZoomImage from './ZoomImage';
+import { journey } from '../data/content';
 import Coin from './Coin';
 
 export default function Journey() {
@@ -19,22 +18,6 @@ export default function Journey() {
           ))}
         </ol>
         <Coin id="journey" className="coin--end" />
-
-        {certificates.length > 0 && (
-          <>
-            <h3 className="certs__title">Certificates</h3>
-            <ul className="certs">
-              {certificates.map((c) => (
-                <li key={c.title} className="certs__card">
-                  {/* The certificate itself: click to see it full size. */}
-                  {c.image && <ZoomImage src={c.image} thumb={c.thumb} alt={`Certificate: ${c.title}, ${c.issuer}`} title={c.title} className="certs__shot" />}
-                  <strong>{c.title}</strong>
-                  <span>{c.date ? `${c.issuer}, ${c.date}` : c.issuer}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
       </div>
     </section>
   );
