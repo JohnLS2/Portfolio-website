@@ -87,8 +87,8 @@ export function buildScene({ art = {}, bonus = false } = {}) {
   }
 
   // ---- Ceiling fan and string lights ----
+  // The blades are painted each frame (see fanBlades) so the fan can turn.
   rect(164, 5, 2, 3, '#0C0718'); rect(160, 8, 10, 3, '#3B2F66'); rect(161, 8, 8, 1, '#4F4384');
-  rect(142, 9, 18, 2, '#2C2350'); rect(170, 9, 18, 2, '#2C2350'); rect(142, 9, 18, 1, '#3D3266'); rect(170, 9, 18, 1, '#3D3266');
   rect(163, 11, 4, 2, '#FFF1C2', { emit: 0.9 });
   for (let x = 0; x < W; x += 4) rect(x, sag(x), 4, 1, '#0C0718');
   for (let b = 0; b < 18; b++) {
@@ -273,10 +273,47 @@ export function buildLights(scene) {
   return { base, mon, patches, scene };
 }
 
+// Pixels that move: the ceiling fan's four blades (seen from slightly below, so the blades
+// behind the hub sit a pixel higher and darker) and steam curling up from the mug.
+// Returns [pixel index, r, g, b, alpha, emit] entries painted over the scene for one frame.
+function movingPixels(t, still) {
+  const out = [];
+  const paint = (x, y, col, a = 1, e = 0) => { if (x >= 0 && x < W && y >= 0 && y < H) out.push([y * W + x, ...col, a, e]); };
+  const hub = (x, y) => x >= 159 && x < 171 && y >= 7 && y < 13; // fan motor and its light stay on top
+  const turn = still ? 0.4 : t * 1.9;
+  const blades = [0, 1, 2, 3].map((k) => turn + (k * Math.PI) / 2).sort((a, b) => Math.sin(a) - Math.sin(b)); // back to front
+  const BACK = hex('#241C44'), FRONT = hex('#3D3266'), EDGE = hex('#55488C');
+  for (const a of blades) {
+    const front = Math.sin(a) > 0, len = 20, ex = Math.cos(a) * len, dy = Math.sin(a) * 1.6;
+    for (let s = 3; s <= len; s++) {
+      const x = Math.round(165 + (ex * s) / len), y = Math.round(9.5 + (dy * s) / len);
+      if (hub(x, y) || hub(x, y + 1)) continue;
+      paint(x, y, front ? FRONT : BACK); paint(x, y + 1, front ? hex('#2C2350') : BACK);
+      if (front && Math.abs(ex) > 6 && !hub(x, y - 1)) paint(x, y - (dy < 0 ? 1 : 0), EDGE, 0.6);
+    }
+  }
+  if (!still) {
+    const STEAM = hex('#EDE6FF');
+    for (let k = 0; k < 3; k++) {
+      const ph = (t * 0.45 + k / 3) % 1, y = Math.round(89 - ph * 10), x = Math.round(254 + Math.sin(ph * 7 + k * 2) * 1.4);
+      paint(x, y, STEAM, 0.75 * (1 - ph), 0.45);
+      if (ph < 0.6) paint(x + 1, y, STEAM, 0.4 * (1 - ph), 0.45);
+    }
+  }
+  return out;
+}
+
 // Renders one frame into an ImageData. t in seconds; hover: id of the hovered object (0 for none).
 export function renderFrame(lights, img, t, hover = 0, still = false) {
   const { base, mon, patches, scene } = lights;
   const { alb, emi, ids, hole, shade, blink } = scene;
+  // Paint this frame's moving pixels into the scene; they're restored after rendering.
+  const saved = [];
+  for (const [i, r, g, b, a, e] of movingPixels(t, still)) {
+    saved.push([i, alb[i * 3], alb[i * 3 + 1], alb[i * 3 + 2], emi[i]]);
+    alb[i * 3] = alb[i * 3] * (1 - a) + r * a; alb[i * 3 + 1] = alb[i * 3 + 1] * (1 - a) + g * a; alb[i * 3 + 2] = alb[i * 3 + 2] * (1 - a) + b * a;
+    emi[i] = Math.max(emi[i], e * a);
+  }
   const on = (g) => (still ? 1 : (Math.floor(t * 1.2 + g * 0.37) % 4 === 0 ? 0.35 : 1));
   const flick = still ? 1 : 0.94 + 0.06 * Math.sin(t * 7.3) * Math.sin(t * 2.1);
   const light = new Float32Array(base);
@@ -319,6 +356,10 @@ export function renderFrame(lights, img, t, hover = 0, still = false) {
       if (edge) px = [1, 0.82, 0.25];
     }
     d[o] = px[0] * 255; d[o + 1] = px[1] * 255; d[o + 2] = px[2] * 255; d[o + 3] = 255;
+  }
+  for (let k = saved.length - 1; k >= 0; k--) {
+    const [i, r, g, b, e] = saved[k];
+    alb[i * 3] = r; alb[i * 3 + 1] = g; alb[i * 3 + 2] = b; emi[i] = e;
   }
   return img;
 }
