@@ -240,7 +240,7 @@ export const certificates = [
 // gallery is empty until John sends his pieces; empty slots show as "coming soon".
 // Journey entries marked quest: true appear in its Quest log.
 export const creative = {
-  intro: 'The other side of me: my art, the things I love and what I’m up to. Pick a stage.',
+  intro: 'Hey, welcome to my room! Click around to see my art, my favorites and what I’m up to.',
   gallery: [], // drawings, paintings and design pieces: { image, title, kind }, e.g. { image: `${base}creative/piece-1.jpg`, title: 'Untitled', kind: 'Watercolor, 2024' }
   // Things I'm into: John to fill in. { type: 'Game' | 'Music' | 'Show', name, why }
   // From John (2026-11-28). Add a why: '...' to any item to show a one-liner under it.

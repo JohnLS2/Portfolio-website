@@ -657,25 +657,10 @@ html.universe-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .slide { animation: none; } }
 
-/* ---------- Creative world: retro game slides (same frame as the professional deck) ---------- */
+/* ---------- Creative world: retro palette and pixel content styles (used in the pixel room) ---------- */
 .retro { --r-bg: #1C1030; --r-ink: #FFF6E0; --r-yellow: #FFD23F; --r-pink: #FF5D8F; --r-green: #7AE582; --r-edge: #000000; --r-pixel: "Press Start 2P", "Courier New", monospace; }
-.retro::before { background: linear-gradient(90deg, rgba(10, 4, 20, 0.85) 0%, rgba(10, 4, 20, 0.6) 40%, transparent 64%); }
-/* Faint CRT scanlines over the slide column. */
-.retro .slides__panel::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
-  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
-}
-.retro .slides__tabs { border-radius: 0; padding: 4px; gap: 4px; background: var(--r-bg); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px var(--r-ink), 0 0 0 9px var(--r-edge); top: 82px; }
-.retro .slides__tab { border-radius: 0; padding: 9px 12px; font: 9px/1 var(--r-pixel); letter-spacing: 0; color: var(--r-ink); }
-.retro .slides__tab:hover { color: var(--r-yellow); }
-.retro .slides__tab[aria-selected="true"] { background: var(--r-yellow); color: var(--r-edge); }
-.retro .slides__tab:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 2px; }
-.retro .slides__panel { top: 146px; }
-.retro .slide { gap: 18px; }
 
-.r-eyebrow { font: 9px/1.6 var(--r-pixel); color: var(--r-green); }
 .r-title { font: clamp(1.3rem, 2.5vw, 2.1rem)/1.35 var(--r-pixel); text-transform: uppercase; color: var(--r-yellow); text-shadow: 3px 3px 0 var(--r-pink), 6px 6px 0 var(--r-edge); margin: 4px 0 6px; }
-.r-label { font: 9px/1.6 var(--r-pixel); color: var(--r-pink); margin-bottom: -6px; }
 .r-text, .r-note { font-size: 15px; color: #E6DCC8; line-height: 1.6; max-width: 34rem; }
 .r-note { font: 9px/1.8 var(--r-pixel); color: var(--r-green); }
 /* Game dialog box with a stepped pixel border. */
@@ -685,12 +670,6 @@ html.universe-open { overflow: hidden; }
 }
 .r-cursor { color: var(--r-yellow); animation: blink 0.9s steps(1) infinite; }
 
-/* Stage select menu with a blinking ▶. */
-.r-menu { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.r-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 8px; text-align: left; cursor: pointer; background: none; border: 0; font: 13px/1.4 var(--r-pixel); color: var(--r-ink); }
-.r-menu__arrow { color: var(--r-yellow); opacity: 0; font-size: 11px; }
-.r-menu button:hover, .r-menu button:focus-visible { color: var(--r-yellow); background: rgba(255, 210, 63, 0.08); outline: none; }
-.r-menu button:hover .r-menu__arrow, .r-menu button:focus-visible .r-menu__arrow { opacity: 1; animation: blink 0.9s steps(1) infinite; }
 
 /* Framed slots (gallery pieces and video screens). */
 .r-grid { list-style: none; margin: 6px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
@@ -728,23 +707,12 @@ html.universe-open { overflow: hidden; }
 .r-btn--ghost:hover { background: #2A1A45; }
 .r-btn:focus-visible, .r-menu button:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 4px; }
 
-/* Shared deck controls, retro skin. */
-.retro .slides__arrow { border-radius: 0; background: var(--r-yellow); color: var(--r-edge); box-shadow: 0 0 0 3px var(--r-edge), 4px 4px 0 3px var(--r-edge); }
-.retro .slides__count { font: 9px/1 var(--r-pixel); color: var(--r-ink); }
-.retro .slides__next { border-radius: 0; font: 9px/1 var(--r-pixel); letter-spacing: 0; background: var(--r-bg); color: var(--r-ink); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px var(--r-ink); }
-.retro .slides__next:hover { color: var(--r-yellow); }
-.retro .slides__foot { border-top: 3px dotted rgba(255, 246, 224, 0.35); }
-.retro .slides__foot a { font: 8px/1.6 var(--r-pixel); letter-spacing: 0; color: var(--r-ink); }
-.retro .slides__foot a:hover { color: var(--r-yellow); }
-.retro .slides__foot span { background: none; }
 
 @media (max-aspect-ratio: 11/10) {
-  .retro .slides__tabs { top: 70px; }
-  .retro .slides__panel { top: 40dvh; border-radius: 0; background: rgba(20, 10, 36, 0.92); border: 0; box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 6px #5B3F86; left: 22px; right: 22px; }
   .r-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .r-cursor, .r-menu__arrow, .r-slot--empty .r-slot__media b, .r-quest__head b[data-active] { animation: none !important; }
+  .r-cursor, .r-slot--empty .r-slot__media b, .r-quest__head b[data-active] { animation: none !important; }
 }
 
 /* ---------- Hidden coins (found coins are remembered on the visitor's device) ---------- */
@@ -762,7 +730,6 @@ html.universe-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .coin__spin { animation: none; } }
 
 /* Creative world: sound effects wrapper, coin counter, bonus trophy, speaker toggle. */
-.retro-sfx { display: contents; }
 .r-hud { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; font: 10px/1 var(--r-pixel); color: var(--r-yellow); background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; margin: 5px 5px 4px; }
 .r-trophy { position: relative; justify-self: start; display: grid; place-items: center; width: 150px; height: 150px; margin: 4px 0; animation: r-bob 1.6s steps(4) infinite; filter: drop-shadow(0 0 18px rgba(255, 210, 63, 0.5)); }
 .r-spark { position: absolute; font-size: 18px; color: var(--r-yellow); animation: blink 0.8s steps(1) infinite; }
@@ -793,3 +760,92 @@ html.universe-open { overflow: hidden; }
 .r-card__list li::before { content: "▸"; position: absolute; left: 0; top: 0; color: var(--r-yellow); font-size: 13px; }
 .r-card__name { font-size: 15px; font-weight: 700; color: var(--r-ink); }
 .r-card__why { font-size: 13px; color: #CFC3AE; }
+
+/* ---------- Creative world: John's pixel room ---------- */
+/* No background on the room itself: the window in the art is a hole onto the live 3D universe. */
+.room { position: absolute; inset: 0; z-index: 2; color: var(--r-ink); animation: room-in 0.6s steps(6); }
+@keyframes room-in { from { opacity: 0; } to { opacity: 1; } }
+.room__scroll { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.room__stage { position: relative; width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; }
+/* Fill any space around the 16:9 room with wall above and floor below, so it never looks boxed in. */
+.room__stage::before, .room__stage::after { content: ""; position: absolute; left: -100vw; right: -100vw; height: 100dvh; pointer-events: none; }
+.room__stage::before { bottom: 100%; background: #2A1B47; }
+.room__stage::after { top: 100%; background: #3A2A1F; }
+.room__art { display: block; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; overflow: visible; }
+
+/* Objects glow when hovered or focused. */
+[data-obj] { transition: filter 0.15s steps(2); }
+.room[data-hover="gallery"] [data-obj="gallery"],
+.room[data-hover="faves"] [data-obj="faves"],
+.room[data-hover="now"] [data-obj="now"],
+.room[data-hover="quests"] [data-obj="quests"],
+.room[data-hover="save"] [data-obj="save"],
+.room[data-hover="bonus"] [data-obj="bonus"] { filter: drop-shadow(0 0 0.6px #FFD23F) drop-shadow(0 0 0.6px #FFD23F) drop-shadow(0 0 3px rgba(255, 210, 63, 0.7)); }
+
+.room__hit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.room__hit:focus-visible { outline: 3px dashed #FFD23F; outline-offset: 2px; }
+
+.room__tag {
+  position: absolute; z-index: 3; translate: -50% -120%; pointer-events: none; white-space: nowrap;
+  padding: 7px 9px; font: 10px/1 var(--r-pixel); color: var(--r-yellow); background: var(--r-bg);
+  box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px var(--r-ink), 0 0 0 7px var(--r-edge);
+}
+.room__bubble {
+  position: absolute; z-index: 3; translate: -88% -108%; width: max-content; max-width: min(300px, 70vw);
+  padding: 12px 14px; font-size: 14px; line-height: 1.5; color: #1C1030; background: #FFF6E0;
+  box-shadow: 0 0 0 3px var(--r-edge), 5px 5px 0 3px var(--r-edge);
+}
+.room__bubble::after { content: ""; position: absolute; right: 18px; bottom: -11px; width: 10px; height: 10px; background: #FFF6E0; box-shadow: 3px 3px 0 0 var(--r-edge); clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.room__bubble .r-cursor { color: #FF5D8F; }
+.room__coin { position: absolute; left: 30%; top: 70.5%; translate: -50% -50%; }
+
+.room__hud { position: absolute; z-index: 3; top: 76px; left: clamp(16px, 3vw, 32px); }
+.room__quick { display: none; }
+
+/* Dialog that opens for an object (game style). */
+.room__veil { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; padding: 84px 16px 24px; background: rgba(5, 3, 10, 0.62); animation: room-in 0.2s steps(3); }
+.room__dialog {
+  position: relative; width: min(720px, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  padding: 26px 24px 24px; background: var(--r-bg); color: var(--r-ink);
+  box-shadow: 0 0 0 4px var(--r-edge), 0 0 0 8px var(--r-ink), 0 0 0 12px var(--r-edge), 0 20px 60px rgba(0, 0, 0, 0.6);
+  animation: room-pop 0.25s steps(4);
+}
+@keyframes room-pop { from { transform: scale(0.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.room__dialog-body { display: grid; gap: 16px; }
+.room__dialog .r-title { padding-right: 44px; }
+.room__close {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; cursor: pointer; border: 0;
+  font: 12px/1 var(--r-pixel); background: var(--r-yellow); color: var(--r-edge); box-shadow: 0 0 0 3px var(--r-edge), 3px 3px 0 3px var(--r-edge);
+}
+.room__close:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 4px; }
+
+/* Little bits of life: string lights, screen glow, phone notification, video progress. */
+.bulb { animation: bulb 2.4s steps(1) infinite; }
+.bulb--1 { animation-delay: 0.6s; } .bulb--2 { animation-delay: 1.2s; } .bulb--3 { animation-delay: 1.8s; }
+@keyframes bulb { 50% { opacity: 0.35; } }
+.glow--screen { animation: screen-glow 3s ease-in-out infinite; }
+@keyframes screen-glow { 50% { opacity: 0.6; } }
+.notif { animation: blink 1s steps(1) infinite; }
+.progress { transform-box: fill-box; transform-origin: left; animation: progress 8s linear infinite; }
+@keyframes progress { from { transform: scaleX(0.1); } to { transform: scaleX(2.5); } }
+
+/* Narrow screens: the room is wider than the screen, so you swipe to look around; quick buttons at the bottom. */
+@media (max-aspect-ratio: 1/1) {
+  .room__scroll { display: block; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .room__scroll::-webkit-scrollbar { display: none; }
+  .room__stage { width: auto; height: 100%; }
+  .room__stage::before, .room__stage::after { display: none; }
+  .room__hud { top: 70px; }
+  .room__quick {
+    position: absolute; z-index: 3; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom, 0px));
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 6px 4px;
+  }
+  .room__quick button { flex: none; padding: 9px 11px; cursor: pointer; border: 0; font: 9px/1 var(--r-pixel); background: var(--r-bg); color: var(--r-ink); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
+  .room__bubble { max-width: 220px; font-size: 13px; translate: -50% -112%; }
+  .room__bubble::after { right: calc(50% - 5px); }
+  .universe__sound-label { display: none; }
+  .universe__back { white-space: nowrap; padding: 0 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room, .room__veil, .room__dialog, .bulb, .glow--screen, .notif, .progress { animation: none; }
+}

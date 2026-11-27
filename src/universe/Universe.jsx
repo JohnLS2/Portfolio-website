@@ -7,14 +7,14 @@ import Galaxy from './Galaxy';
 import Worlds from './Worlds';
 import { SlideRings } from './ProWorld';
 import ProSlides from './Slides';
-import RetroSlides from './RetroSlides';
+import PixelRoom from './PixelRoom';
 import { WORLDS } from './worlds-data';
 import { setSound, useSound } from '../lib/sfx';
 
 // The 3D universe. Loaded only when someone heads for it, so the simple page stays light.
 // stage 'arrive': thrown out of the singularity, camera blasts backwards into the galaxy.
 // stage 'leave':  camera dives back into the black hole until the screen is black, then onLeft().
-// view 'space': choose a world. 'pro' and 'fun': a world, shown as slides beside its planet (retro for 'fun').
+// view 'space': choose a world. 'pro': slides beside the professional planet. 'fun': John's pixel room.
 
 const ARRIVE = 2.3, LEAVE = 1.35;            // seconds
 
@@ -126,18 +126,31 @@ function CamRig({ view, slide, worldPos, reduce, onReturned }) {
     const k = reduce ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 2.6);
     const aspect = size.width / size.height;
     let pos, at;
-    if (view !== 'space') {
+    if (view === 'fun') {
+      // Inside John's room on the creative planet, looking out of its window at the galaxy's heart.
+      // The window sits up and to the right in the room art, so aim below-left of the black hole.
+      const w = worldPos.current.fun;
+      const inward = w.clone().setY(0).normalize().negate();
+      pos = w.clone().add(inward.multiplyScalar(2.6)).add(new V(0, 5.5, 0)); // raised, to see the spiral arms
+      at = new V();
+      const fwd = at.clone().sub(pos).normalize();
+      const right = new V().crossVectors(fwd, UP).normalize();
+      const up = new V().crossVectors(right, fwd).normalize();
+      const dist = pos.length(), half = dist * Math.tan((camera.fov / 2) * (Math.PI / 180));
+      const winX = aspect >= 1 ? 0.54 : 0.2;   // where the window is, as a fraction of half the screen
+      at.add(right.multiplyScalar(-winX * half * Math.max(aspect, 1))).add(up.multiplyScalar(-0.56 * half));
+      if (!reduce) pos.add(new V(pointer.x * 0.12, pointer.y * 0.08, 0));
+    } else if (view !== 'space') {
       const w = worldPos.current[view];
       at = w.clone();
       // Side-on, so the black hole stays out of frame; each slide turns the planet a little.
       const out = w.clone().setY(0).normalize().applyAxisAngle(UP, 1.25 + slide * 0.26);
-      const far = view === 'fun' ? (aspect < 0.8 ? 1.75 : 1.35) : 1; // the voxel world (trees, clouds) is bigger, so step further back
-      pos = w.clone().add(out.multiplyScalar((aspect < 0.8 ? 8.5 : 5.8) * far)).add(new V(0, 1.1 * far, 0));
+      pos = w.clone().add(out.multiplyScalar(aspect < 0.8 ? 8.5 : 5.8)).add(new V(0, 1.1, 0));
       const right = new V().crossVectors(at.clone().sub(pos), UP).normalize();
       if (!reduce) pos.add(right.clone().multiplyScalar(pointer.x * 0.25)).add(new V(0, pointer.y * 0.2, 0));
       // Wide: slide the view left so the planet sits on the right. Narrow: look lower so it sits at the top.
-      if (aspect >= 1.1) { const shift = right.multiplyScalar(-2.6 * far); pos.add(shift); at.add(shift); }
-      else at.add(new V(0, view === 'fun' ? -3.5 : -2.6, 0));
+      if (aspect >= 1.1) { const shift = right.multiplyScalar(-2.6); pos.add(shift); at.add(shift); }
+      else at.add(new V(0, -2.6, 0));
     } else {
       const az = Math.atan2(camera.position.x, camera.position.z);
       const h = homeFor(aspect);
@@ -146,6 +159,9 @@ function CamRig({ view, slide, worldPos, reduce, onReturned }) {
         camera.position.copy(pos); camera.lookAt(at); onReturned(); return;
       }
     }
+    // A wider lens in the room, so the galaxy fits in the window; the normal lens everywhere else.
+    const lens = view === 'fun' ? 74 : 50;
+    if (Math.abs(camera.fov - lens) > 0.01) { camera.fov += (lens - camera.fov) * k; camera.updateProjectionMatrix(); }
     camera.position.lerp(pos, k);
     look.current.lerp(at, k);
     camera.lookAt(look.current);
@@ -180,12 +196,12 @@ function FocusRig({ hovered, enabled, worldPos, dimRef }) {
 function SoundToggle() {
   const on = useSound();
   return (
-    <button type="button" className="universe__back universe__sound" aria-pressed={on} onClick={() => setSound(!on)}>
+    <button type="button" className="universe__back universe__sound" aria-pressed={on} aria-label={on ? 'Sound effects: on' : 'Sound effects: off'} onClick={() => setSound(!on)}>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shapeRendering="crispEdges">
         <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" />
         {on ? <path d="M11 5h1v6h-1zM13 3h1v10h-1z" fill="currentColor" /> : <path d="M11 6l1-1 3 3-1 1zM14 5l1 1-3 3-1-1z" fill="currentColor" />}
       </svg>
-      Sound: {on ? 'On' : 'Off'}
+      <span className="universe__sound-label">Sound: {on ? 'On' : 'Off'}</span>
     </button>
   );
 }
@@ -318,7 +334,7 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
       </div>
 
       {view === 'pro' && <ProSlides index={slide} onIndex={setSlide} />}
-      {view === 'fun' && <RetroSlides index={slide} onIndex={setSlide} />}
+      {view === 'fun' && <PixelRoom />}
     </div>
   );
 }

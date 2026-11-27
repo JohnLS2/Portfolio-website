@@ -1,16 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { creative, journey, profile } from '../data/content';
 import ZoomImage from '../components/ZoomImage';
-import DeckShell from './DeckShell';
-import Coin, { PixelCoin } from '../components/Coin';
+import { PixelCoin } from '../components/Coin';
 import { COIN_TOTAL, resetCoins, useCoins } from '../lib/coins';
-import { sfx } from '../lib/sfx';
 
-// The creative world as a retro game: title screen, stage select, pixel dialog boxes.
-// Real content only. Gallery and video slots stay "coming soon" until John adds pieces in content.js.
+// The contents of each object in John's pixel room (the creative world), shown in retro dialogs.
+// Real content only: empty gallery slots say "coming soon" until John adds pieces in content.js.
 
 // Types its text out like a game dialog (instantly for reduced motion).
-function Typed({ text }) {
+export function Typed({ text }) {
   const [n, setN] = useState(() => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? text.length : 0));
   useEffect(() => {
     if (n >= text.length) return undefined;
@@ -25,7 +23,7 @@ function Typed({ text }) {
   );
 }
 
-function CoinHud() {
+export function CoinHud() {
   const n = useCoins().size;
   return (
     <p className="r-hud" aria-label={`Coins found: ${n} of ${COIN_TOTAL}`}>
@@ -34,24 +32,7 @@ function CoinHud() {
   );
 }
 
-function Start({ go }) {
-  return (
-    <>
-      <CoinHud />
-      <p className="r-eyebrow">Player 1: {profile.name.split(' ')[0]}</p>
-      <h2 className="r-title" id="s-title">My creative side</h2>
-      <p className="r-dialog"><Typed text={creative.intro} /></p>
-      <p className="r-label">Select stage</p>
-      <ul className="r-menu">
-        {DECK.slice(1).map((s, i) => (
-          <li key={s.key}><button type="button" onClick={() => go(i + 1)}><span className="r-menu__arrow" aria-hidden="true">▶</span>{s.title || s.tab}</button></li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-function Gallery() {
+export function Gallery() {
   const pieces = creative.gallery;
   const empty = Math.max(0, 6 - pieces.length);
   return (
@@ -81,7 +62,7 @@ const KIND_ICON = { Game: '▲', Music: '♪', Show: '▶' };
 
 // Favorites, grouped into one card per kind (Games, Music, Shows).
 const KINDS = [['Game', 'Games'], ['Music', 'Music'], ['Show', 'Shows']];
-function Interests() {
+export function Interests() {
   const items = creative.interests;
   return (
     <>
@@ -106,7 +87,7 @@ function Interests() {
   );
 }
 
-function Now() {
+export function Now() {
   const rows = creative.now;
   return (
     <>
@@ -124,7 +105,7 @@ function Now() {
   );
 }
 
-function Quests() {
+export function Quests() {
   const quests = journey.filter((j) => j.quest).slice().reverse();
   return (
     <>
@@ -141,12 +122,11 @@ function Quests() {
           );
         })}
       </ul>
-      <Coin id="fun" className="coin--end" />
     </>
   );
 }
 
-function SavePoint() {
+export function SavePoint() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(profile.email); setCopied(true); setTimeout(() => setCopied(false), 2000); }
@@ -165,7 +145,7 @@ function SavePoint() {
   );
 }
 
-function Bonus() {
+export function Bonus() {
   return (
     <>
       <h2 className="r-title" id="s-title">Bonus stage</h2>
@@ -179,41 +159,5 @@ function Bonus() {
         <button type="button" className="r-btn r-btn--ghost" onClick={resetCoins}><span aria-hidden="true">▶ </span>Hide the coins again</button>
       </div>
     </>
-  );
-}
-
-const DECK = [
-  { key: 'start', tab: 'Start', Body: Start },
-  { key: 'gallery', tab: 'Gallery', Body: Gallery },
-  { key: 'into', tab: 'Faves', title: 'Things I’m into', Body: Interests },
-  { key: 'now', tab: 'Now', Body: Now },
-  { key: 'quests', tab: 'Quest log', Body: Quests },
-  { key: 'save', tab: 'Save point', Body: SavePoint },
-];
-
-const BONUS = { key: 'bonus', tab: 'Bonus', Body: Bonus };
-
-export default function RetroSlides({ index, onIndex }) {
-  const all = useCoins().size === COIN_TOTAL;
-  const deck = all ? [...DECK, BONUS] : DECK;
-  const safe = Math.min(index, deck.length - 1);
-  const key = deck[safe].key;
-  const last = useRef(null);
-
-  // A fanfare when you reach the Save point or the Bonus stage.
-  useEffect(() => { if (key === 'save' || key === 'bonus') sfx.fanfare(); }, [key]);
-
-  // 8-bit blips: hover any control; a chime when a tab, stage or arrow is chosen.
-  const onOver = (e) => {
-    const el = e.target.closest('button, a');
-    if (el && el !== last.current) { last.current = el; sfx.blip(); }
-  };
-  const onOut = (e) => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget)) last.current = null; };
-  const onClick = (e) => { if (e.target.closest('.slides__tab, .r-menu button, .slides__arrow, .slides__next')) sfx.select(); };
-
-  return (
-    <div className="retro-sfx" onPointerOver={onOver} onPointerOut={onOut} onClick={onClick}>
-      <DeckShell deck={deck} index={safe} onIndex={onIndex} label="Creative world stages" className="retro" />
-    </div>
   );
 }
