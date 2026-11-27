@@ -159,18 +159,20 @@ const tmp = new THREE.Vector3();
 
 // Moves one world along its orbit, shares its position (for the camera intro and hover focus),
 // and keeps its name tag (plain DOM) pinned above it.
-function OrbitingWorld({ world, hovered, labelEls, worldPos, onHover, onSelect, children }) {
+// frozen: the visitor is on this world, so it holds still. interactive: hover and click are allowed.
+function OrbitingWorld({ world, hovered, frozen, interactive, labelEls, worldPos, onHover, onSelect, children }) {
   const pos = useRef(), grow = useRef();
   const ang = useRef(world.phase), speed = useRef(world.speed);
   const camera = useThree((s) => s.camera), size = useThree((s) => s.size);
   useFrame((_, dt) => {
     const d = Math.min(dt, 0.1);
-    speed.current += ((hovered ? world.speed * 0.12 : world.speed) - speed.current) * Math.min(1, d * 3); // slow down under the cursor
+    const goal = frozen ? 0 : hovered ? world.speed * 0.12 : world.speed; // slow down under the cursor, stop when visited
+    speed.current += (goal - speed.current) * Math.min(1, d * 3);
     ang.current -= speed.current * d;
     const R = world.orbit;
     pos.current.position.set(Math.cos(ang.current) * R, Math.sin(ang.current) * R * world.tilt, Math.sin(ang.current) * R);
     worldPos.current[world.key].copy(pos.current.position);
-    const target = hovered ? 1.32 : 1;
+    const target = hovered && !frozen ? 1.32 : 1;
     grow.current.scale.setScalar(grow.current.scale.x + (target - grow.current.scale.x) * Math.min(1, d * 6));
     const el = labelEls.current[world.key];
     if (el) {
@@ -186,9 +188,9 @@ function OrbitingWorld({ world, hovered, labelEls, worldPos, onHover, onSelect, 
     <group ref={pos}>
       <group ref={grow}>{children}</group>
       <mesh
-        onPointerOver={(e) => { e.stopPropagation(); onHover(world.key); }}
-        onPointerOut={() => onHover(null)}
-        onClick={(e) => { e.stopPropagation(); onSelect(world.key); }}
+        onPointerOver={(e) => { if (!interactive) return; e.stopPropagation(); onHover(world.key); }}
+        onPointerOut={() => interactive && onHover(null)}
+        onClick={(e) => { if (!interactive) return; e.stopPropagation(); onSelect(world.key); }}
       >
         <sphereGeometry args={[world.hit, 16, 16]} />
         <meshBasicMaterial colorWrite={false} depthWrite={false} />
@@ -197,19 +199,20 @@ function OrbitingWorld({ world, hovered, labelEls, worldPos, onHover, onSelect, 
   );
 }
 
-export default function Worlds({ hovered, onHover, onSelect, labelEls, worldPos }) {
+// view: 'space' (choose a world) or a world's key (the visitor is on that world).
+export default function Worlds({ view, hovered, onHover, onSelect, labelEls, worldPos }) {
   useEffect(() => {
     document.body.style.cursor = hovered ? 'pointer' : '';
     return () => { document.body.style.cursor = ''; };
   }, [hovered]);
-  const common = { labelEls, worldPos, onHover, onSelect };
+  const common = { labelEls, worldPos, onHover, onSelect, interactive: view === 'space' };
   return (
     <>
       {WORLDS.map((w) => <OrbitPath key={w.key} world={w} />)}
-      <OrbitingWorld world={WORLDS[0]} hovered={hovered === 'pro'} {...common}>
+      <OrbitingWorld world={WORLDS[0]} hovered={hovered === 'pro'} frozen={view === 'pro'} {...common}>
         <ProPlanet />
       </OrbitingWorld>
-      <OrbitingWorld world={WORLDS[1]} hovered={hovered === 'fun'} {...common}>
+      <OrbitingWorld world={WORLDS[1]} hovered={hovered === 'fun'} frozen={view === 'fun'} {...common}>
         <FunPlanet />
       </OrbitingWorld>
     </>

@@ -6,11 +6,14 @@ import { toast } from 'sonner';
 import * as THREE from 'three';
 import Galaxy from './Galaxy';
 import Worlds from './Worlds';
-import { WORLDS } from './worlds-data';
+import ProWorld from './ProWorld';
+import PanelBody from './Panels';
+import { PRO_OBJECTS, WORLDS } from './worlds-data';
 
 // The 3D universe. Loaded only when someone heads for it, so the simple page stays light.
 // stage 'arrive': thrown out of the singularity, camera blasts backwards into the galaxy.
 // stage 'leave':  camera dives back into the black hole until the screen is black, then onLeft().
+// view 'space': choose a world. view 'pro': on the professional world, four objects orbit it.
 
 const ARRIVE = 2.3, LEAVE = 1.35;            // seconds
 
@@ -26,6 +29,7 @@ const easeIn = (t) => t * t * t;
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const lerp = (a, b, t) => a + (b - a) * t;
 const V = THREE.Vector3;
+const UP = new V(0, 1, 0);
 
 function spot(d, el, az) {
   return new V(d * Math.cos(el) * Math.sin(az), d * Math.sin(el), d * Math.cos(el) * Math.cos(az));
@@ -108,6 +112,41 @@ function IntroTour({ worldPos, reduce, onDone }) {
   return null;
 }
 
+// Flies the camera to a world and holds it there (with a little pointer parallax), or flies it
+// back out to the overview. With a panel open on a wide screen, the world slides left to make room.
+function CamRig({ view, panel, worldPos, reduce, onReturned }) {
+  const camera = useThree((s) => s.camera), size = useThree((s) => s.size), pointer = useThree((s) => s.pointer);
+  const look = useRef(null);
+  useFrame((_, dt) => {
+    if (!look.current) {
+      const f = new V(); camera.getWorldDirection(f);
+      look.current = camera.position.clone().add(f.multiplyScalar(camera.position.length()));
+    }
+    const k = reduce ? 1 : 1 - Math.exp(-Math.min(dt, 0.1) * 2.6);
+    const aspect = size.width / size.height;
+    let pos, at;
+    if (view !== 'space') {
+      const w = worldPos.current[view];
+      at = w.clone();
+      pos = w.clone().add(w.clone().setY(0).normalize().multiplyScalar(aspect < 0.8 ? 11 : 7.6)).add(new V(0, 2.8, 0));
+      const right = new V().crossVectors(at.clone().sub(pos), UP).normalize();
+      if (!reduce) pos.add(right.clone().multiplyScalar(pointer.x * 0.5)).add(new V(0, pointer.y * 0.35, 0));
+      if (panel && aspect >= 1.1) { const shift = right.multiplyScalar(2.3); pos.add(shift); at.add(shift); }
+    } else {
+      const az = Math.atan2(camera.position.x, camera.position.z);
+      const h = homeFor(aspect);
+      pos = spot(h.d, h.el, az); at = new V();
+      if (camera.position.distanceTo(pos) < 0.1 && look.current.length() < 0.1) {
+        camera.position.copy(pos); camera.lookAt(at); onReturned(); return;
+      }
+    }
+    camera.position.lerp(pos, k);
+    look.current.lerp(at, k);
+    camera.lookAt(look.current);
+  });
+  return null;
+}
+
 // Hover focus: the view leans toward the world under the cursor, and a spotlight dims the rest.
 function FocusRig({ hovered, enabled, worldPos, dimRef }) {
   const controls = useThree((s) => s.controls), camera = useThree((s) => s.camera), size = useThree((s) => s.size);
@@ -143,10 +182,16 @@ function Typed({ text }) {
 
 export default function Universe({ stage, onExitRequest, onLeft }) {
   const [ready, setReady] = useState(false);
-  const [hovered, setHovered] = useState(null);
+  const [hovered, setHovered] = useState(null);       // world under the cursor (space view)
   const [touring, setTouring] = useState(false);
+  const [view, setView] = useState('space');          // 'space' | 'pro'
+  const [returning, setReturning] = useState(false);  // flying from a world back to the overview
+  const [objHover, setObjHover] = useState(null);     // object under the cursor (world view)
+  const [panel, setPanel] = useState(null);           // open object panel
   const flashRef = useRef(null), veilRef = useRef(null), backRef = useRef(null), dimRef = useRef(null);
+  const closeRef = useRef(null), lastObjBtn = useRef(null);
   const labelEls = useRef({}); // world labels, positioned every frame by the scene
+  const pinEls = useRef({});   // object labels on the professional world
   const worldPos = useRef({ pro: new V(), fun: new V() });
   const [{ reduce, small, touch }] = useState(() => ({
     reduce: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -154,23 +199,39 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
     touch: window.matchMedia('(hover: none)').matches,
   }));
 
+  const goSpace = () => { setPanel(null); setObjHover(null); setView('space'); setReturning(true); };
+  const openPanel = (key) => { setPanel(key); setObjHover(null); };
+
   useEffect(() => { if (ready) backRef.current?.focus(); }, [ready]);
+  useEffect(() => { if (panel) closeRef.current?.focus(); }, [panel]);
+
+  // Esc steps back one level: panel, then world, then the simple page.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape' && stage === 'arrive') onExitRequest(); };
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || stage !== 'arrive') return;
+      if (panel) { setPanel(null); lastObjBtn.current?.focus(); }
+      else if (view !== 'space') goSpace();
+      else onExitRequest();
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [stage, onExitRequest]);
+  });
 
-  const select = () => toast('Landing on the worlds is the next build step. Everything is on the simple page for now.', { id: 'world' });
+  const select = (key) => {
+    if (key === 'pro') { setHovered(null); setTouring(false); setReturning(false); setView('pro'); return; }
+    toast('The creative world is still being built. Try the professional one.', { id: 'world' });
+  };
   const arrived = () => { setReady(true); setTouring(true); };
+  const onWorld = view !== 'space';
 
   return (
-    <div className="universe" role="dialog" aria-modal="true" aria-label="John's universe">
+    <div className="universe" role="dialog" aria-modal="true" aria-label="John's universe" data-view={view}>
       <Canvas
         className="universe__canvas"
         dpr={[1, 1.75]}
         camera={{ position: [0, 0.1, 1.75], fov: 100, near: 0.05, far: 500 }}
         gl={{ antialias: true, powerPreference: 'high-performance' }}
+        onPointerMissed={() => panel && setPanel(null)}
       >
         <color attach="background" args={['#05030A']} />
         <ambientLight intensity={0.45} />
@@ -178,10 +239,14 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
         <directionalLight position={[10, 8, 12]} intensity={1.1} color="#FFF1E6" />
         <Stars radius={140} depth={60} count={small ? 2500 : 5000} factor={4} saturation={0.4} fade speed={0.4} />
         <Galaxy small={small} />
-        <Worlds hovered={hovered} onHover={setHovered} onSelect={select} labelEls={labelEls} worldPos={worldPos} />
+        <Worlds view={view} hovered={hovered} onHover={setHovered} onSelect={select} labelEls={labelEls} worldPos={worldPos} />
+        {view === 'pro' && <ProWorld worldPos={worldPos} hovered={objHover} onHover={setObjHover} onSelect={openPanel} pinEls={pinEls} />}
         <Director stage={stage} reduce={reduce} flashRef={flashRef} veilRef={veilRef} onArrived={arrived} onLeft={onLeft} />
-        {touring && stage === 'arrive' && <IntroTour worldPos={worldPos} reduce={reduce} onDone={() => setTouring(false)} />}
-        {ready && !touring && stage === 'arrive' && (
+        {touring && !onWorld && stage === 'arrive' && <IntroTour worldPos={worldPos} reduce={reduce} onDone={() => setTouring(false)} />}
+        {(onWorld || returning) && stage === 'arrive' && (
+          <CamRig view={view} panel={panel} worldPos={worldPos} reduce={reduce} onReturned={() => setReturning(false)} />
+        )}
+        {ready && !touring && !onWorld && !returning && stage === 'arrive' && (
           <OrbitControls
             makeDefault
             enablePan={false} enableDamping dampingFactor={0.06}
@@ -189,53 +254,92 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
             autoRotate={!reduce && !hovered} autoRotateSpeed={0.25}
           />
         )}
-        <FocusRig hovered={hovered} enabled={!touring} worldPos={worldPos} dimRef={dimRef} />
+        <FocusRig hovered={hovered} enabled={!touring && !onWorld && !returning} worldPos={worldPos} dimRef={dimRef} />
       </Canvas>
 
       <div ref={dimRef} className="universe__dim" aria-hidden="true" />
       <div className="universe__labels" aria-hidden="true">
-        {WORLDS.map((w) => {
-          return (
-            <div key={w.key} className="world-pin" data-tag ref={(el) => { labelEls.current[w.key] = el; }}>
-              <div className={`world-label world-label--${w.key}`} data-show>
-                {w.key === 'fun' ? <Typed text={w.label} /> : w.label}
-              </div>
+        {WORLDS.map((w) => (
+          <div key={w.key} className="world-pin" data-tag ref={(el) => { labelEls.current[w.key] = el; }}>
+            <div className={`world-label world-label--${w.key}`} data-show>
+              {w.key === 'fun' ? <Typed text={w.label} /> : w.label}
             </div>
-          );
-        })}
+          </div>
+        ))}
+        {view === 'pro' && PRO_OBJECTS.map((o) => (
+          <div key={o.key} className="obj-pin" ref={(el) => { pinEls.current[o.key] = el; }}>
+            <span className="obj-label">{o.label}</span>
+          </div>
+        ))}
       </div>
       <div ref={flashRef} className="universe__flash" aria-hidden="true" />
       <div ref={veilRef} className="universe__veil" aria-hidden="true" />
 
       <div className="universe__ui" data-ready={ready || undefined}>
         <header className="universe__bar">
-          <p className="universe__title">John’s universe</p>
+          {onWorld
+            ? <button type="button" className="universe__back" onClick={goSpace}><span aria-hidden="true">←</span> Back to space {!panel && <kbd>Esc</kbd>}</button>
+            : <p className="universe__title">John’s universe</p>}
           <button ref={backRef} type="button" className="universe__back" onClick={onExitRequest} disabled={stage === 'leave'}>
-            Back to simple view <kbd>Esc</kbd>
+            Back to simple view {!onWorld && <kbd>Esc</kbd>}
           </button>
         </header>
-        <div className="universe__foot">
-          <p className="universe__hint">{touch ? 'Drag to look around. Tap a world.' : 'Drag to look around. Pick a world.'}</p>
-          <div className="universe__worlds">
-            {WORLDS.map((w) => (
-              <button
-                key={w.key}
-                type="button"
-                className="universe__world"
-                data-world={w.key}
-                data-active={hovered === w.key || undefined}
-                onMouseEnter={() => setHovered(w.key)}
-                onMouseLeave={() => setHovered(null)}
-                onFocus={() => setHovered(w.key)}
-                onBlur={() => setHovered(null)}
-                onClick={select}
-              >
-                <i aria-hidden="true" />{w.label}
-              </button>
-            ))}
-          </div>
+        <div className="universe__foot" data-hidden={panel || undefined}>
+          {onWorld ? (
+            <>
+              <p className="universe__hint">My professional side. {touch ? 'Tap' : 'Pick'} something in orbit.</p>
+              <div className="universe__worlds">
+                {PRO_OBJECTS.map((o) => (
+                  <button
+                    key={o.key}
+                    type="button"
+                    className="universe__world universe__obj"
+                    data-active={objHover === o.key || undefined}
+                    onMouseEnter={() => setObjHover(o.key)}
+                    onMouseLeave={() => setObjHover(null)}
+                    onFocus={() => setObjHover(o.key)}
+                    onBlur={() => setObjHover(null)}
+                    onClick={(e) => { lastObjBtn.current = e.currentTarget; openPanel(o.key); }}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="universe__hint">{touch ? 'Drag to look around. Tap a world.' : 'Drag to look around. Pick a world.'}</p>
+              <div className="universe__worlds">
+                {WORLDS.map((w) => (
+                  <button
+                    key={w.key}
+                    type="button"
+                    className="universe__world"
+                    data-world={w.key}
+                    data-active={hovered === w.key || undefined}
+                    onMouseEnter={() => setHovered(w.key)}
+                    onMouseLeave={() => setHovered(null)}
+                    onFocus={() => setHovered(w.key)}
+                    onBlur={() => setHovered(null)}
+                    onClick={() => select(w.key)}
+                  >
+                    <i aria-hidden="true" />{w.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       </div>
+
+      {panel && (
+        <aside key={panel} className="u-panel" role="region" aria-labelledby="u-panel-title">
+          <button ref={closeRef} type="button" className="u-panel__close" onClick={() => { setPanel(null); lastObjBtn.current?.focus(); }} aria-label="Close panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+          </button>
+          <div className="u-panel__body"><PanelBody id={panel} /></div>
+        </aside>
+      )}
     </div>
   );
 }
