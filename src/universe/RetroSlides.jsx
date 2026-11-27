@@ -39,7 +39,6 @@ function CoinHud() {
 }
 
 function Start({ go }) {
-  const stages = ['Gallery', 'AI Lab', 'Quest log', 'Save point'];
   return (
     <>
       <CoinHud />
@@ -48,8 +47,8 @@ function Start({ go }) {
       <p className="r-dialog"><Typed text={creative.intro} /></p>
       <p className="r-label">Select stage</p>
       <ul className="r-menu">
-        {stages.map((s, i) => (
-          <li key={s}><button type="button" onClick={() => go(i + 1)}><span className="r-menu__arrow" aria-hidden="true">▶</span>{s}</button></li>
+        {DECK.slice(1).map((s, i) => (
+          <li key={s.key}><button type="button" onClick={() => go(i + 1)}><span className="r-menu__arrow" aria-hidden="true">▶</span>{s.title || s.tab}</button></li>
         ))}
       </ul>
     </>
@@ -78,6 +77,52 @@ function Gallery() {
         ))}
       </ul>
       {pieces.length === 0 && <p className="r-note">New pieces loading soon.</p>}
+    </>
+  );
+}
+
+const KIND_ICON = { Game: '▲', Music: '♪', Show: '▶' };
+
+function Interests() {
+  const items = creative.interests;
+  return (
+    <>
+      <h2 className="r-title" id="s-title">Things I’m into</h2>
+      <p className="r-text">Games, music and shows I keep coming back to.</p>
+      <ul className="r-cards">
+        {items.map((it) => (
+          <li key={it.name} className="r-card">
+            <p className="r-card__type"><span aria-hidden="true">{KIND_ICON[it.type] || '★'} </span>{it.type}</p>
+            <h3>{it.name}</h3>
+            {it.why && <p>{it.why}</p>}
+          </li>
+        ))}
+        {items.length === 0 && ['Game', 'Music', 'Show'].map((t) => (
+          <li key={t} className="r-card r-card--empty" aria-label={`${t}: coming soon`}>
+            <p className="r-card__type" aria-hidden="true">{KIND_ICON[t]} {t}</p>
+            <h3 aria-hidden="true">? ? ?</h3>
+          </li>
+        ))}
+      </ul>
+      {items.length === 0 && <p className="r-note">Loading favorites…</p>}
+    </>
+  );
+}
+
+function Now() {
+  const rows = creative.now;
+  return (
+    <>
+      <h2 className="r-title" id="s-title">Now</h2>
+      <p className="r-text">What I’m up to these days.</p>
+      <ul className="r-stats">
+        {(rows.length ? rows : [{ label: 'Learning' }, { label: 'Playing' }, { label: 'Watching' }]).map((r) => (
+          <li key={r.label} className="r-stat">
+            <span className="r-stat__label">{r.label}</span>
+            <span className="r-stat__value">{r.value || '???'}</span>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
@@ -185,6 +230,8 @@ function Bonus() {
 const DECK = [
   { key: 'start', tab: 'Start', Body: Start },
   { key: 'gallery', tab: 'Gallery', Body: Gallery },
+  { key: 'into', tab: 'Faves', title: 'Things I’m into', Body: Interests },
+  { key: 'now', tab: 'Now', Body: Now },
   { key: 'ailab', tab: 'AI Lab', Body: AiLab },
   { key: 'quests', tab: 'Quest log', Body: Quests },
   { key: 'save', tab: 'Save point', Body: SavePoint },

@@ -781,3 +781,17 @@ html.universe-open { overflow: hidden; }
 .universe__sound { font: 9px/1 "Press Start 2P", monospace; gap: 8px; }
 .universe__sound[aria-pressed="true"] { color: #FFD23F; border-color: #FFD23F; }
 @media (prefers-reduced-motion: reduce) { .r-trophy, .r-spark { animation: none; } }
+
+/* Creative world: Things I'm into (cards) and Now (stat rows). */
+.r-cards { list-style: none; margin: 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px 16px; }
+.r-card { display: grid; gap: 8px; align-content: start; padding: 14px; background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
+.r-card__type { font: 8px/1.6 var(--r-pixel); color: var(--r-pink); }
+.r-card h3 { font: 11px/1.6 var(--r-pixel); color: var(--r-yellow); }
+.r-card p:not(.r-card__type) { font-size: 14px; color: #E6DCC8; line-height: 1.5; }
+.r-card--empty h3 { color: #A99BC4; animation: blink 1.4s steps(1) infinite; }
+.r-stats { list-style: none; margin: 6px; padding: 0; display: grid; gap: 14px; }
+.r-stat { display: flex; align-items: baseline; gap: 14px; padding: 12px 14px; background: var(--r-bg); box-shadow: 0 0 0 3px var(--r-edge), 0 0 0 5px #5B3F86; }
+.r-stat::after { content: ""; order: 1; flex: 1 1 20px; border-bottom: 3px dotted rgba(255, 246, 224, 0.3); }
+.r-stat__label { order: 0; font: 10px/1.6 var(--r-pixel); color: var(--r-green); }
+.r-stat__value { order: 2; font-size: 15px; color: var(--r-ink); text-align: right; }
+@media (prefers-reduced-motion: reduce) { .r-card--empty h3 { animation: none; } }
