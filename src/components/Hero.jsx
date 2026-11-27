@@ -37,7 +37,7 @@ export default function Hero({ onUniverse, onPreload }) {
       </div>
 
       <BlurFade delay={step(2)} className="hero__portal-wrap">
-        <Peeker />
+        <Peeker onOpen={onUniverse} />
         <button type="button" className="hero__portal" onClick={onUniverse} onPointerEnter={onPreload} onFocus={onPreload} onTouchStart={onPreload}>
           <PixelGalaxy />
           <span className="hero__legend" aria-hidden="true">
