@@ -243,7 +243,22 @@ export const creative = {
   intro: 'The other side of me: my art, the things I love and what I’m up to. Pick a stage.',
   gallery: [], // drawings, paintings and design pieces: { image, title, kind }, e.g. { image: `${base}creative/piece-1.jpg`, title: 'Untitled', kind: 'Watercolor, 2024' }
   // Things I'm into: John to fill in. { type: 'Game' | 'Music' | 'Show', name, why }
-  interests: [],
+  // From John (2026-11-28). Add a why: '...' to any item to show a one-liner under it.
+  interests: [
+    { type: 'Game', name: 'Valorant' },
+    { type: 'Game', name: 'Warzone' },
+    { type: 'Music', name: 'Justin Bieber' },
+    { type: 'Music', name: 'The Kid LAROI' },
+    { type: 'Music', name: 'Rihanna' },
+    { type: 'Music', name: 'Tate McRae' },
+    { type: 'Show', name: 'One Piece' },
+    { type: 'Show', name: 'Bleach' },
+    { type: 'Show', name: 'My Hero Academia' },
+  ],
   // Now: John to fill in. Keep it to 2-4 lines so it doesn't go stale. { label: 'Learning', value: '...' }
-  now: [],
+  now: [
+    { label: 'Learning', value: 'AI automation' },
+    { label: 'Playing', value: 'Warzone' },
+    { label: 'Watching', value: 'Black Clover, season 2' },
+  ],
 };

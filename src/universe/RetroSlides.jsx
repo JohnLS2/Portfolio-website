@@ -79,6 +79,8 @@ function Gallery() {
 
 const KIND_ICON = { Game: '▲', Music: '♪', Show: '▶' };
 
+// Favorites, grouped into one card per kind (Games, Music, Shows).
+const KINDS = [['Game', 'Games'], ['Music', 'Music'], ['Show', 'Shows']];
 function Interests() {
   const items = creative.interests;
   return (
@@ -86,21 +88,20 @@ function Interests() {
       <h2 className="r-title" id="s-title">Things I’m into</h2>
       <p className="r-text">Games, music and shows I keep coming back to.</p>
       <ul className="r-cards">
-        {items.map((it) => (
-          <li key={it.name} className="r-card">
-            <p className="r-card__type"><span aria-hidden="true">{KIND_ICON[it.type] || '★'} </span>{it.type}</p>
-            <h3>{it.name}</h3>
-            {it.why && <p>{it.why}</p>}
-          </li>
-        ))}
-        {items.length === 0 && ['Game', 'Music', 'Show'].map((t) => (
-          <li key={t} className="r-card r-card--empty" aria-label={`${t}: coming soon`}>
-            <p className="r-card__type" aria-hidden="true">{KIND_ICON[t]} {t}</p>
-            <h3 aria-hidden="true">? ? ?</h3>
-          </li>
-        ))}
+        {KINDS.map(([type, heading]) => {
+          const list = items.filter((it) => it.type === type);
+          return (
+            <li key={type} className={list.length ? 'r-card' : 'r-card r-card--empty'}>
+              <p className="r-card__type"><span aria-hidden="true">{KIND_ICON[type]} </span>{heading}</p>
+              {list.length ? (
+                <ul className="r-card__list">
+                  {list.map((it) => <li key={it.name}><span className="r-card__name">{it.name}</span>{it.why && <span className="r-card__why">{it.why}</span>}</li>)}
+                </ul>
+              ) : <h3 aria-label="Coming soon">? ? ?</h3>}
+            </li>
+          );
+        })}
       </ul>
-      {items.length === 0 && <p className="r-note">Loading favorites…</p>}
     </>
   );
 }
