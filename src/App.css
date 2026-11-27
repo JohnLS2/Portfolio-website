@@ -771,18 +771,11 @@ html.universe-open { overflow: hidden; }
 .room__stage { position: relative; width: min(100vw, 177.78dvh); aspect-ratio: 16 / 9; }
 /* Fill any space around the 16:9 room with wall above and floor below, so it never looks boxed in. */
 .room__stage::before, .room__stage::after { content: ""; position: absolute; left: -100vw; right: -100vw; height: 100dvh; pointer-events: none; }
-.room__stage::before { bottom: 100%; background: #2A1B47; }
-.room__stage::after { top: 100%; background: #3A2A1F; }
+.room__stage::before { bottom: 100%; background: #0E0820; }
+.room__stage::after { top: 100%; background: #1E140E; }
 .room__art { display: block; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; overflow: visible; }
 
-/* Objects glow when hovered or focused. */
-[data-obj] { transition: filter 0.15s steps(2); }
-.room[data-hover="gallery"] [data-obj="gallery"],
-.room[data-hover="faves"] [data-obj="faves"],
-.room[data-hover="now"] [data-obj="now"],
-.room[data-hover="quests"] [data-obj="quests"],
-.room[data-hover="save"] [data-obj="save"],
-.room[data-hover="bonus"] [data-obj="bonus"] { filter: drop-shadow(0 0 0.6px #FFD23F) drop-shadow(0 0 0.6px #FFD23F) drop-shadow(0 0 3px rgba(255, 210, 63, 0.7)); }
+/* Hovered objects get a pixel outline, drawn by the room renderer (roomScene.js). */
 
 .room__hit { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .room__hit:focus-visible { outline: 3px dashed #FFD23F; outline-offset: 2px; }
@@ -821,15 +814,6 @@ html.universe-open { overflow: hidden; }
 }
 .room__close:focus-visible { outline: 3px solid var(--r-pink); outline-offset: 4px; }
 
-/* Little bits of life: string lights, screen glow, phone notification, video progress. */
-.bulb { animation: bulb 2.4s steps(1) infinite; }
-.bulb--1 { animation-delay: 0.6s; } .bulb--2 { animation-delay: 1.2s; } .bulb--3 { animation-delay: 1.8s; }
-@keyframes bulb { 50% { opacity: 0.35; } }
-.glow--screen { animation: screen-glow 3s ease-in-out infinite; }
-@keyframes screen-glow { 50% { opacity: 0.6; } }
-.notif { animation: blink 1s steps(1) infinite; }
-.progress { transform-box: fill-box; transform-origin: left; animation: progress 8s linear infinite; }
-@keyframes progress { from { transform: scaleX(0.1); } to { transform: scaleX(2.5); } }
 
 /* Narrow screens: the room is wider than the screen, so you swipe to look around; quick buttons at the bottom. */
 @media (max-aspect-ratio: 1/1) {
@@ -849,5 +833,5 @@ html.universe-open { overflow: hidden; }
   .universe__back { white-space: nowrap; padding: 0 12px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .room, .room__veil, .room__dialog, .bulb, .glow--screen, .notif, .progress { animation: none; }
+  .room, .room__veil, .room__dialog { animation: none; }
 }
