@@ -122,7 +122,7 @@ export const otherWork = [
     image: `${base}project-gym.png`,
     imageAlt: 'Sweat Hard Fitness Gym homepage with the headline "Sweat hard to change for the better"',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    live: 'https://johnls2.github.io/Gym-Advertisement/',
+    live: null, // John wants this to link to the code only. Live site: https://johnls2.github.io/Gym-Advertisement/
     code: 'https://github.com/JohnLS2/Gym-Advertisement',
   },
   {
