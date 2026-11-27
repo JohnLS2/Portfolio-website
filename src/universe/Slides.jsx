@@ -135,7 +135,7 @@ function Contact() {
 
 const DECK = [
   { key: 'overview', tab: 'Overview', Body: Overview },
-  { key: 'work', tab: 'Job ACcess', Body: Work },
+  { key: 'work', tab: 'Work', Body: Work },
   { key: 'more', tab: 'More work', Body: More },
   { key: 'stack', tab: 'Stack', Body: Stack },
   { key: 'journey', tab: 'Journey', Body: Journey },
