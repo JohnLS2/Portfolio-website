@@ -1,5 +1,6 @@
 import { journey, certificates } from '../data/content';
 import ZoomImage from './ZoomImage';
+import Coin from './Coin';
 
 export default function Journey() {
   return (
@@ -17,6 +18,7 @@ export default function Journey() {
             </li>
           ))}
         </ol>
+        <Coin id="journey" className="coin--end" />
 
         {certificates.length > 0 && (
           <>

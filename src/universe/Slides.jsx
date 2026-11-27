@@ -3,6 +3,7 @@ import { certificates, constellations, jobAccess, journey, otherWork, profile } 
 import ZoomImage from '../components/ZoomImage';
 import ZoomVideo from '../components/ZoomVideo';
 import DeckShell from './DeckShell';
+import Coin from '../components/Coin';
 
 // The professional world as a slide deck (layout ideas from a Canva space deck: pill tabs,
 // huge thin titles, fact lines with rules, framed tiles, prev/next arrows, a footer line).
@@ -129,6 +130,7 @@ function Contact() {
         {profile.resumeUrl && <a className="s-btn" href={profile.resumeUrl} target="_blank" rel="noopener">View my résumé</a>}
         {links.map((s) => <a key={s.label} className="s-btn s-btn--ghost" href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
       </div>
+      <Coin id="pro" className="coin--end" />
     </>
   );
 }

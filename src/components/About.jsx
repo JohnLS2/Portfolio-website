@@ -1,6 +1,7 @@
 import { useReducedMotion } from 'motion/react';
 import { about, profile } from '../data/content';
 import { BorderBeam } from './ui/border-beam';
+import Coin from './Coin';
 
 // Photo on the left; heading, text and résumé button as one block, centred against it.
 export default function About() {
@@ -25,6 +26,7 @@ export default function About() {
           {profile.resumeUrl && (
             <p className="about__cta">
               <a className="btn" href={profile.resumeUrl} target="_blank" rel="noopener">View my résumé</a>
+              <Coin id="about" className="coin--about" />
             </p>
           )}
         </div>

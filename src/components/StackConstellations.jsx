@@ -6,6 +6,7 @@ import {
   siClaude, siGooglegemini,
 } from 'simple-icons';
 import { constellations } from '../data/content';
+import Coin from './Coin';
 
 // Only the logos we use are imported, so the rest of Simple Icons never ships.
 const ICONS = {
@@ -77,6 +78,7 @@ function Constellation({ group, index, active, onActive }) {
             </g>
           ))}
         </svg>
+        {index === constellations.length - 1 && <Coin id="stack" className="coin--stack" />}
         <ul className="constellation__stars">
           {group.tools.map((t) => <Star key={t.name} tool={t} />)}
         </ul>

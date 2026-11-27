@@ -10,6 +10,7 @@ import { MoreWork } from './components/MoreWork';
 import StackConstellations from './components/StackConstellations';
 import Journey from './components/Journey';
 import Contact from './components/Contact';
+import Coin from './components/Coin';
 import { profile } from './data/content';
 import { useTheme } from './hooks/useTheme';
 import { Universe, preloadUniverse, useUniverse } from './universe/useUniverse';
@@ -49,6 +50,7 @@ export default function App() {
         </main>
         <footer className="footer wrap">
           <p>© {YEAR} {profile.name}</p>
+          <Coin id="footer" />
           <a href="#top">Back to top</a>
         </footer>
       </div>

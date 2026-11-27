@@ -9,6 +9,7 @@ import { SlideRings } from './ProWorld';
 import ProSlides from './Slides';
 import RetroSlides from './RetroSlides';
 import { WORLDS } from './worlds-data';
+import { setSound, useSound } from '../lib/sfx';
 
 // The 3D universe. Loaded only when someone heads for it, so the simple page stays light.
 // stage 'arrive': thrown out of the singularity, camera blasts backwards into the galaxy.
@@ -175,6 +176,20 @@ function FocusRig({ hovered, enabled, worldPos, dimRef }) {
   return null;
 }
 
+// Sound on/off for the creative world's 8-bit effects (off by default, remembered on this device).
+function SoundToggle() {
+  const on = useSound();
+  return (
+    <button type="button" className="universe__back universe__sound" aria-pressed={on} onClick={() => setSound(!on)}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shapeRendering="crispEdges">
+        <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" />
+        {on ? <path d="M11 5h1v6h-1zM13 3h1v10h-1z" fill="currentColor" /> : <path d="M11 6l1-1 3 3-1 1zM14 5l1 1-3 3-1-1z" fill="currentColor" />}
+      </svg>
+      Sound: {on ? 'On' : 'Off'}
+    </button>
+  );
+}
+
 // The creative world's label types itself out like a game dialog. Remounted each time it shows.
 function Typed({ text }) {
   const [n, setN] = useState(0);
@@ -272,6 +287,7 @@ export default function Universe({ stage, onExitRequest, onLeft }) {
           {onWorld
             ? <button type="button" className="universe__back" onClick={goSpace}><span aria-hidden="true">←</span> Back to space <kbd>Esc</kbd></button>
             : <p className="universe__title">John’s universe</p>}
+          {view === 'fun' && <SoundToggle />}
           <button ref={backRef} type="button" className="universe__back" onClick={onExitRequest} disabled={stage === 'leave'}>
             Back to simple view {!onWorld && <kbd>Esc</kbd>}
           </button>
