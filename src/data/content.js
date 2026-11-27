@@ -214,6 +214,7 @@ export const journey = [
   { when: 'May 2021', title: 'First line of code', detail: null },
   // Graduation year: ask John.
   { when: null, title: 'Angeles City Science High School', detail: 'Senior high school. Graduated with High Honors, GWA 95.' },
+  { when: '2022', title: 'First year at City College of Angeles', detail: 'Started my BS in Computer Science.' },
   // Confirmed 2026-11-25: the management system and the promo site are one project.
   { when: '2023', title: 'First client: Sweat Hard Fitness Gym', detail: 'Built a system for a local gym to manage member records, memberships, payments and attendance, so staff no longer needed logbooks.' },
   { when: 'Nov 2023 to Feb 2025', title: 'Technical support representative, UAS', detail: 'Hybrid role at Universal Access System & Solution in Angeles City. Helped Converge fiber subscribers fix connection, speed and modem problems, documented each case and escalated the rest for technician visits.' },
