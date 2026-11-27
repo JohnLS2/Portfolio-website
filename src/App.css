@@ -101,7 +101,10 @@
 .hero__portal {
   display: grid; gap: 12px; padding: clamp(16px, 2.5vw, 26px); width: 100%;
   background: var(--space); color: #E9E2FF; border: 1px solid #2A2140; border-radius: 18px; text-align: left;
-  cursor: url("./assets/cursor-hand.svg") 25 10, pointer; /* a big hand pointer inside the card; normal hand where unsupported */
+  /* A big glowing hand pointer inside the card (PNGs drawn from assets/cursor-hand.svg; 25 10 is the fingertip).
+     Sharper copy on high-res screens; the normal hand where custom pointers are unsupported. */
+  cursor: url("./assets/cursor-hand.png") 25 10, pointer;
+  cursor: image-set(url("./assets/cursor-hand.png") 1x, url("./assets/cursor-hand@2x.png") 2x) 25 10, pointer;
   box-shadow: var(--shadow); transition: border-color 0.25s ease;
 }
 .hero__portal:hover { border-color: #B996FF; }
