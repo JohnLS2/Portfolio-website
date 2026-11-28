@@ -792,6 +792,11 @@ html.universe-open { overflow: hidden; }
 .room__stage::before, .room__stage::after { content: ""; position: absolute; left: -100vw; right: -100vw; height: 100dvh; pointer-events: none; }
 .room__stage::before { bottom: 100%; background: #0E0820; }
 .room__stage::after { top: 100%; background: #1E140E; }
+/* Wide screens: the room's own edge colors (ceiling, wall, baseboard, floor) continue out to the screen edges,
+   with the floorboard seams carried on and a soft fade away from the room. Colors sampled from the lit room. */
+.room__side { position: absolute; top: 0; bottom: 0; width: 100vw; pointer-events: none; }
+.room__side--left { right: 100%; background: linear-gradient(to left, transparent, rgba(6, 3, 14, 0.5) 30vw), repeating-linear-gradient(to bottom, transparent 0 13.46%, rgba(12, 6, 6, 0.55) 13.46% 15.38%) 0 100% / 100% 28.89% no-repeat, linear-gradient(to bottom, #0a051a 0 2.78%, #1a0e34 2.78%, #1c0f32 33%, #1a0e2e 67.78%, #180e36 67.78% 68.89%, #0a061d 68.89% 71.11%, #1a0f12 71.11%, #1b1013 81%, #1a0f12 89%, #1a0f12 100%); }
+.room__side--right { left: 100%; background: linear-gradient(to right, transparent, rgba(6, 3, 14, 0.6) 30vw), repeating-linear-gradient(to bottom, transparent 0 13.46%, rgba(12, 6, 6, 0.55) 13.46% 15.38%) 0 100% / 100% 28.89% no-repeat, linear-gradient(to bottom, #110825 0 2.78%, #421f61 2.78%, #5b2e6e 33%, #532a64 67.78%, #482958 67.78% 68.89%, #1f0f2e 68.89% 71.11%, #46281f 71.11%, #351e1a 81%, #2a1918 89%, #221315 100%); }
 .room__art { display: block; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; overflow: visible; }
 
 /* Hovered objects get a pixel outline, drawn by the room renderer (roomScene.js). */
@@ -812,6 +817,8 @@ html.universe-open { overflow: hidden; }
 }
 .room__tag[data-below] { translate: -50% 10px; }
 .room__tag[data-below]::after { top: auto; bottom: 100%; translate: -50% -2px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.room__tag[data-side] { translate: 10px -50%; }
+.room__tag[data-side]::after { left: auto; right: 100%; top: 50%; width: 6px; height: 8px; translate: -2px -50%; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
 .room__tag[data-active] { color: var(--r-edge); background: var(--r-yellow); box-shadow: 0 0 0 2px var(--r-edge), 0 0 0 4px var(--r-ink); scale: 1.12; }
 .room__tag[data-active]::after { background: var(--r-ink); }
 .room__bubble {
@@ -849,7 +856,7 @@ html.universe-open { overflow: hidden; }
   .room__scroll { display: block; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   .room__scroll::-webkit-scrollbar { display: none; }
   .room__stage { width: auto; height: 100%; }
-  .room__stage::before, .room__stage::after { display: none; }
+  .room__stage::before, .room__stage::after, .room__side { display: none; }
   .room__hud { top: 70px; }
   .room__quick {
     position: absolute; z-index: 3; left: 12px; right: 12px; bottom: max(14px, env(safe-area-inset-bottom, 0px));

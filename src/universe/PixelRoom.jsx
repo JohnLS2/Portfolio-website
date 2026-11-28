@@ -18,7 +18,7 @@ const OBJECTS = [
   { key: 'now', label: 'Now', hint: 'Now', at: [229, 61], box: [204, 62, 50, 34], Body: Now },
   { key: 'quests', label: 'Quest log', hint: 'Quest log', at: [264, 101], below: true, box: [255, 85, 26, 13], Body: Quests },
   { key: 'save', label: 'Save point', hint: 'Contact', at: [288, 84], box: [280, 83, 15, 15], Body: SavePoint },
-  { key: 'bonus', label: 'Bonus', hint: 'Bonus!', at: [159, 16], box: [148, 16, 22, 20], Body: Bonus, locked: true },
+  { key: 'bonus', label: 'Bonus', hint: 'Bonus!', at: [170, 26], side: true, box: [148, 16, 22, 20], Body: Bonus, locked: true }, // tag right of the trophy, clear of Faves
 ];
 
 const inFrame = (pieces, n) => pieces.find((p) => p.frame === n) || pieces.filter((p) => !p.frame)[n - 1];
@@ -103,6 +103,9 @@ export default function PixelRoom() {
       <div className="room__scroll" ref={scroller}>
         <div className="room__stage">
           <RoomCanvas bonus={bonus} hover={hover} />
+          {/* Wide screens: the wall and floor carry on past both edges of the room. */}
+          <span className="room__side room__side--left" aria-hidden="true" />
+          <span className="room__side room__side--right" aria-hidden="true" />
 
           {/* Invisible buttons over each object: keyboard and screen readers use these. */}
           {objects.map((o) => (
@@ -121,7 +124,7 @@ export default function PixelRoom() {
           ))}
 
           {objects.map((o) => (
-            <span key={o.key} className="room__tag" data-active={hover === o.key || undefined} data-below={o.below || undefined} style={pct(o.at)} aria-hidden="true">{o.hint}</span>
+            <span key={o.key} className="room__tag" data-active={hover === o.key || undefined} data-below={o.below || undefined} data-side={o.side || undefined} style={pct(o.at)} aria-hidden="true">{o.hint}</span>
           ))}
           {greet && !active && (
             <p className="room__bubble" style={pct([214, 98])}>
