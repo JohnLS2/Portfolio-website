@@ -230,6 +230,8 @@ export const journey = [
 
 // From John's certificate PDFs (2026-11-26), newest first. Images in public/certificates/.
 export const certificates = [
+  // Added 2026-12-03 from John's Coursera certificate. Verify: https://coursera.org/verify/YGRRZBZRS2D8
+  { title: 'AI Fundamentals', issuer: 'Google, through Coursera', date: 'Dec 2026', image: `${base}certificates/cert-google-ai-fundamentals.jpg`, thumb: `${base}certificates/cert-google-ai-fundamentals-thumb.webp` },
   { title: 'Introduction to AI Literacy and Responsible Use', issuer: 'CHED, with Mapúa University', date: 'Sep 2026', image: `${base}certificates/cert-ai-literacy.jpg`, thumb: `${base}certificates/cert-ai-literacy-thumb.webp` },
   { title: 'Introduction to Semiconductor Manufacturing', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-intro.jpg`, thumb: `${base}certificates/cert-semi-intro-thumb.webp` },
   { title: 'Industrial Electronics for Semiconductor Manufacturing (Foundation)', issuer: 'UP Open University, 16 hours', date: 'Aug 2026', image: `${base}certificates/cert-semi-electronics.jpg`, thumb: `${base}certificates/cert-semi-electronics-thumb.webp` },
